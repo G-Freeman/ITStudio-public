@@ -8,11 +8,11 @@
   <meta property="og:title" content="ITStudio — от идеи до интерактивного мира">
   <meta property="og:description" content="Моделирование, материалы, визуальное программирование и Web-дизайн в одной рабочей среде.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://g-freeman.github.io/ITStudio-public/assets/editor.webp">
+  <meta property="og:image" content="https://g-freeman.github.io/ITStudio-public/assets/hero-art.webp">
   <meta property="og:url" content="https://g-freeman.github.io/ITStudio-public/">
   <link rel="canonical" href="https://g-freeman.github.io/ITStudio-public/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261225">
+  <link rel="stylesheet" href="style.css?v=20261225-2">
   <title>ITStudio — от идеи до интерактивного мира</title>
 </head>
 <body>
@@ -21,7 +21,7 @@
     <a class="brand" href="./" aria-label="ITStudio — главная"><img src="assets/mark.svg" width="32" height="32" alt="">ITStudio</a>
     <nav aria-label="Основная навигация">
       <a href="#tools">Возможности</a><a href="#scenes">Демосцены</a><a href="guide.html">Документация</a>
-      <a href="#platforms">Платформы</a><a class="button small primary" href="https://cat-lab.ru/">Открыть редактор</a>
+      <a href="#platforms">Скачать</a><a class="button small primary" href="https://cat-lab.ru/">Открыть редактор</a>
     </nav>
   </header>
   <main id="main">
@@ -30,31 +30,33 @@
         <p class="kicker">Визуальная среда разработки</p>
         <h1>Создавай миры<span class="accent">.</span><br>Задавай им правила.</h1>
         <p class="lead">Моделируй в 3D, создавай материалы и интерфейсы, программируй поведение объектов графами. Проверяй результат в живой сцене и публикуй проект.</p>
-        <div class="actions"><a class="button primary" href="https://cat-lab.ru/">Открыть Web-редактор</a><a class="button secondary" href="guide.html">Изучить руководство</a></div>
-        <p class="meta">Web · Windows · Linux · Android — цели сборки проекта</p>
+        <div class="actions"><a class="button primary" href="https://cat-lab.ru/">Открыть Web-редактор</a><a class="button secondary" href="#platforms">Скачать приложение</a><a class="inline-link" href="guide.html">Руководство →</a></div>
+        <p class="meta">Web · Windows · Linux · Android</p>
       </div>
       <figure class="hero-screen">
-        <a href="assets/editor.webp"><img src="assets/editor.webp" width="1581" height="982" fetchpriority="high" alt="ITStudio: рабочая область 3D-моделирования, дерево объектов, библиотека и инспектор"></a>
-        <figcaption><span>ITStudio / редактор</span><span>Реальный интерфейс · редактирование меша</span></figcaption>
+        <a href="guide.html#editor"><img src="assets/hero-art.webp" width="1942" height="809" fetchpriority="high" alt="Художественная визуализация ITStudio: меш с выделением, графы, Web-макеты и сцена City"></a>
+        <figcaption><span>ITStudio · художественная визуализация возможностей</span><a class="inline-link" href="guide.html#editor">Реальный интерфейс в документации →</a></figcaption>
       </figure>
     </section>
     <section class="section wrap" id="tools">
       <div class="heading-row"><h2>Одна среда.<br>Разные инструменты.</h2><p>Переходи от геометрии к поверхностям, от логики к исполнению, от макета к HTML.</p></div>
+      <p class="gallery-note">Иллюстрации ниже — художественная обработка реальных сцен и примеров ITStudio. Подлинные снимки редактора доступны в руководстве.</p>
       <div class="feature-grid">
-        <article class="feature"><a href="assets/modeling.webp"><img src="assets/modeling.webp" width="1047" height="725" loading="lazy" decoding="async" alt="Редактирование граней меша и мягкое выделение"></a><div class="feature-body"><h3>3D-моделирование</h3><p>Вершины, рёбра, грани; выдавливание, отступ, фаска, зеркало и мягкое выделение. Последовательность операций в рецепте меша.</p><a class="inline-link" href="guide.html#modeling">Работа с мешами →</a></div></article>
-        <article class="feature"><a href="assets/materials.webp"><img src="assets/materials.webp" width="1163" height="707" loading="lazy" decoding="async" alt="Соединённые узлы материала с цветом сцены и кругами на воде"></a><div class="feature-body"><h3>Редактор материалов</h3><p>Графы поверхностей, цвет и текстуры, освещение, прозрачность, отражения и эффекты сцены. Результат виден в превью материала.</p><a class="inline-link" href="guide.html#materials">Материалы →</a></div></article>
-        <article class="feature"><a href="assets/logic.webp"><img src="assets/logic.webp" width="1587" height="1004" loading="lazy" decoding="async" alt="Event Graph с событиями, таймером, ветвлением и созданием объектов"></a><div class="feature-body"><h3>Визуальное программирование</h3><p>Классы, события, переменные, функции, наследование, таймеры и связи между узлами. Поведение объектов без ручного написания всего кода.</p><a class="inline-link" href="guide.html#logic">Графы поведения →</a></div></article>
-        <article class="feature"><a href="assets/web-layout.webp"><img src="assets/web-layout.webp" width="1938" height="955" loading="lazy" decoding="async" alt="Один веб-макет на широком, среднем и узком полотне в редакторе"></a><div class="feature-body"><h3>Интерфейсы и Web</h3><p>Проектируй страницы и компоненты, проверяй адаптивную компоновку на разных размерах и экспортируй веб-страницы в HTML.</p><a class="inline-link" href="guide.html#web">2D и Web-экспорт →</a></div></article>
+        <article class="feature"><a href="guide.html#modeling"><img src="assets/modeling-art.webp" width="1400" height="876" loading="lazy" decoding="async" alt="Художественная визуализация редактирования меша: грани, вершины и мягкое выделение"></a><div class="feature-body"><h3>3D-моделирование</h3><p>Вершины, рёбра, грани; выдавливание, отступ, фаска, зеркало и мягкое выделение. Последовательность операций в рецепте меша.</p><a class="inline-link" href="guide.html#modeling">Работа с мешами →</a></div></article>
+        <article class="feature"><a href="guide.html#materials"><img src="assets/materials-art.webp" width="1400" height="876" loading="lazy" decoding="async" alt="Художественная визуализация материалов: образцы поверхностей и узловой граф"></a><div class="feature-body"><h3>Редактор материалов</h3><p>Графы поверхностей, цвет и текстуры, освещение, прозрачность, отражения и эффекты сцены. Результат виден в превью материала.</p><a class="inline-link" href="guide.html#materials">Материалы →</a></div></article>
+        <article class="feature"><a href="guide.html#logic"><img src="assets/logic-art.webp" width="1400" height="876" loading="lazy" decoding="async" alt="Художественная визуализация графа поведения и интерактивного механизма"></a><div class="feature-body"><h3>Визуальное программирование</h3><p>Классы, события, переменные, функции, наследование, таймеры и связи между узлами. Поведение объектов без ручного написания всего кода.</p><a class="inline-link" href="guide.html#logic">Графы поведения →</a></div></article>
+        <article class="feature"><a href="guide.html#web"><img src="assets/web-art.webp" width="1400" height="876" loading="lazy" decoding="async" alt="Художественная визуализация адаптивного макета на трёх размерах"></a><div class="feature-body"><h3>Интерфейсы и Web</h3><p>Проектируй страницы и компоненты, проверяй адаптивную компоновку на разных размерах и экспортируй веб-страницы в HTML.</p><a class="inline-link" href="guide.html#web">2D и Web-экспорт →</a></div></article>
       </div>
     </section>
     <section class="section scene-section" id="scenes">
       <div class="wrap">
         <div class="heading-row"><h2>Проверь идею<br>в действии.</h2><p>Демонстрационные сцены — не концепты. Это примеры работы редактора, материалов, графов и игрового поведения.</p></div>
+        <figure class="scene-image city-art"><a href="assets/city-art.webp"><img src="assets/city-art.webp" width="1942" height="809" loading="lazy" decoding="async" alt="Художественная интерпретация городской сцены ITStudio с ночным движением и закатом"></a><figcaption>City · художественная визуализация на основе реальной сцены, не игровой кадр</figcaption></figure>
         <div class="city-grid">
-          <figure class="scene-image"><a href="assets/city.webp"><img src="assets/city.webp" width="1304" height="998" loading="lazy" decoding="async" alt="Персонаж в ночном городе во время Play; дерево объектов и библиотека ITStudio"></a><figcaption>City · интерактивный город в редакторе</figcaption></figure>
+          <figure class="scene-image"><a href="guide.html#scenes"><img src="assets/physics-art.webp" width="1600" height="800" loading="lazy" decoding="async" alt="Художественная визуализация тестовой сцены Logic: дверь, кнопка, персонаж и платформы"></a><figcaption>Logic · художественная обработка реальной сцены</figcaption></figure>
           <div class="scene-copy"><p class="kicker">City</p><h3>Город, который работает</h3><p>Персонаж, транспорт, станции, графы поведения, зеркала, материалы и страницы внутри мира — всё в одной демонстрационной сцене.</p><a class="inline-link" href="guide.html#scenes">Что посмотреть в демосценах →</a><div class="rule"></div><p class="kicker">Logic · Physics</p><h3>Объекты взаимодействуют</h3><p>Механизмы, двери, датчики, физические тела, движение и управление. Запускай Play и проверяй сценарии.</p></div>
         </div>
-        <figure class="physics-image"><a href="assets/physics.webp"><img src="assets/physics.webp" width="1469" height="812" loading="lazy" decoding="async" alt="Тестовая физическая сцена с дверью, кнопкой, персонажем и платформами"></a><figcaption>Сцена с механизмами и физическими взаимодействиями</figcaption></figure>
+        
       </div>
     </section>
     <section class="section wrap split" id="projects">
@@ -63,13 +65,14 @@
     </section>
     <section class="section platforms wrap" id="platforms">
       <div class="heading-row"><h2>От редактора<br>к результату.</h2><p>ITStudio развивается как веб- и нативная среда. В редакторе также предусмотрена публикация собственных проектов.</p></div>
+      <figure class="hero-screen publish-screen"><a href="guide.html#publish"><img src="assets/publishing-art.webp" width="1600" height="800" loading="lazy" decoding="async" alt="Художественная схема публикации проекта и вывода на разные платформы"></a><figcaption><span>Публикация · художественная визуализация</span><a class="inline-link" href="guide.html#publish">Настоящий мастер публикации →</a></figcaption></figure>
       <div class="platform-grid">
-        <article><h3>Web</h3><p>Браузерный редактор с WebGPU.</p><a class="inline-link" href="https://cat-lab.ru/">Открыть редактор →</a></article>
-        <article><h3>Windows</h3><p>Нативная сборка редактора · ZIP.</p></article>
-        <article><h3>Linux</h3><p>Нативная сборка редактора · TAR.GZ.</p></article>
-        <article><h3>Android</h3><p>Нативная сборка редактора · APK.</p></article>
+        <article><h3>Web</h3><p>Браузерный редактор с WebGPU.</p><a class="button secondary platform-button" href="https://cat-lab.ru/">Открыть Web</a></article>
+        <article><h3>Windows</h3><p>Нативная сборка редактора · ZIP.</p><a class="button secondary platform-button" href="https://cat-lab.ru/downloads/ITStudio-Windows.zip">Скачать Windows</a></article>
+        <article><h3>Linux</h3><p>Нативная сборка редактора · TAR.GZ.</p><a class="button secondary platform-button" href="https://cat-lab.ru/downloads/ITStudio-Linux.tar.gz">Скачать Linux</a></article>
+        <article><h3>Android</h3><p>Нативная сборка редактора · APK.</p><a class="button secondary platform-button" href="https://cat-lab.ru/downloads/ITStudio-Android.apk">Скачать Android</a></article>
       </div>
-      <p class="note">Windows, Linux и Android — настроенные цели сборки, не гарантия наличия установщика для каждой версии. Актуальные файлы и инструкции проверяй на странице проекта и в выпусках.</p>
+      <p class="note">Кнопки ведут на постоянные адреса последних опубликованных пакетов — те же, что использует Web-редактор. Файлы обновляются при успешной выкладке соответствующей платформы.</p>
       <div class="actions"><a class="button primary" href="guide.html#publish">Публикация проектов</a><a class="button secondary" href="https://github.com/G-Freeman/ITStudio-public/releases">GitHub Releases</a></div>
     </section>
     <section class="section wrap bottom-call"><div><h2>Начни с демосцены.</h2><p>Открой проект, осмотрись в редакторе, запусти Play. Дальше — меняй сцену, материалы и графы.</p></div><a class="button primary" href="guide.html#start">Первые шаги →</a></section>

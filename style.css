@@ -47,6 +47,7 @@ figcaption { padding:12px 16px; color:var(--muted); font-size:12px; }
 h2 { font-size:clamp(30px, 4vw, 50px); line-height:1.12; letter-spacing:-.04em; font-weight:650; }
 .heading-row > p { max-width:390px; color:var(--muted); }
 h3 { font-weight:650; line-height:1.25; letter-spacing:-.025em; font-size:23px; }
+.gallery-note { color:var(--muted); font-size:13px; margin:-8px 0 20px; }
 .feature-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
 .feature { overflow:hidden; border:1px solid var(--line); border-radius:10px; background:var(--panel); display:flex; flex-direction:column; }
 .feature > a { display:block; background:#0b0c0d; }
@@ -55,6 +56,7 @@ h3 { font-weight:650; line-height:1.25; letter-spacing:-.025em; font-size:23px; 
 .feature-body p, .scene-copy p:not(.kicker), .storage p, .platform-grid p { color:var(--muted); margin:9px 0 15px; }
 .inline-link { color:var(--orange); font-weight:600; font-size:14px; }
 .scene-section { background:#15171a; border-block:1px solid var(--line); }
+.city-art { margin-bottom:24px; }
 .city-grid { display:grid; grid-template-columns:1.5fr 1fr; gap:28px; align-items:center; }
 .scene-image,.physics-image { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#111215; }
 .scene-image img,.physics-image img { width:100%; }
@@ -70,8 +72,11 @@ h3 { font-weight:650; line-height:1.25; letter-spacing:-.025em; font-size:23px; 
 .storage p { margin-bottom:0; }
 .storage h3 { font-size:19px; }
 .platforms { border-top:1px solid var(--line); }
+.publish-screen { margin:0 0 24px; }
+.publish-screen img { max-height:530px; object-fit:contain; }
 .platform-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-.platform-grid article { background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:20px; }
+.platform-button { width:100%; margin-top:auto; }
+.platform-grid article { display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:20px; }
 .platform-grid h3 { font-size:21px; }
 .platform-grid p { font-size:14px; }
 .note { color:var(--muted); font-size:13px; margin-top:16px; max-width:900px; }

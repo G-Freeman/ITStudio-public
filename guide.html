@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Руководство ITStudio: проекты, моделирование, материалы, графы поведения, демосцены, Web и публикация.">
   <meta name="theme-color" content="#101113">
-  <link rel="canonical" href="https://g-freeman.github.io/ITStudio-public/guide.html"><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261225">
+  <link rel="canonical" href="https://g-freeman.github.io/ITStudio-public/guide.html"><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261225-2">
   <title>Документация — ITStudio</title>
 </head>
 <body>
@@ -21,18 +21,20 @@
     </section>
     <section class="doc-section" id="editor"><h2>Рабочая среда</h2>
       <ul><li><strong>Верхняя панель:</strong> вид 2D/3D, Undo/Redo, Play, настройки рабочего пространства и Git.</li><li><strong>Слева:</strong> инструменты создания и дерево объектов сцены.</li><li><strong>В центре:</strong> рабочий вид, кубик навигации и инструменты трансформаций.</li><li><strong>Справа:</strong> инспектор свойств, трансформация, компоненты и параметры выбранного объекта.</li><li><strong>Снизу:</strong> библиотека материалов, моделей, изображений, объектов, скриптов и других ресурсов.</li></ul>
+      <figure><a class="image-link" href="assets/logic-editor.webp"><img src="assets/logic-editor.webp" width="2048" height="1033" loading="lazy" alt="Официальная сцена Logic в рабочей среде с деревом, инспектором и библиотекой"></a><figcaption>Официальная сцена Logic в режиме редактирования: объектная структура слева, свойства камеры справа и ресурсы снизу.</figcaption></figure>
       <p>Клик по грани кубика переключает прямой вид; в 3D можно выбирать промежуточные ракурсы и вращать камеру. Используй точные поля координат, сетку и привязки для размещения. Встроенный список клавиш учитывает установленную версию.</p>
     </section>
     <section class="doc-section" id="modeling"><h2>3D-моделирование</h2>
       <p>Меш можно редактировать по вершинам, рёбрам и граням. Операции меняют геометрию, а не только трансформацию целого объекта.</p>
       <ol><li>Создай или выдели объект с мешем и войди в режим правки меша.</li><li>Выбери тип элементов и нужную грань, ребро или вершину.</li><li>Попробуй перемещение (<kbd>G</kbd>), выдавливание (<kbd>E</kbd>), отступ (<kbd>I</kbd>) и фаску (<kbd>Ctrl+B</kbd>). Доступность операции зависит от выделения.</li><li>Для плавного изменения соседних вершин воспользуйся мягким выделением; для симметрии — зеркалом. Следи за рецептом меша в инспекторе и проверяй результат каждого шага.</li></ol>
       <figure><a class="image-link" href="assets/modeling.webp"><img src="assets/modeling.webp" width="1047" height="725" loading="lazy" alt="Мягкое выделение и масштаб области редактирования на меше"></a><figcaption>Активная правка граней и мягкое выделение.</figcaption></figure>
-      <p>Горячие клавиши выше видны на присланном интерфейсе. Если сочетание изменилось, ориентируйся на подсказки самой сборки.</p>
+      <p>Горячие клавиши выше соответствуют интерфейсу на снимке. Если сочетание изменилось, ориентируйся на подсказки самой сборки.</p>
     </section>
     <section class="doc-section" id="materials"><h2>Графы материалов</h2>
       <p>Материал — граф узлов, который вычисляет свойства поверхности из текстур, координат, цвета, времени и других входов.</p>
       <ol><li>Открой или создай материал в библиотеке.</li><li>Добавь нужные входы и вычислительные узлы, соедини совместимые порты.</li><li>Подключи результат к входу финального узла «Материал»: базовому цвету, прозрачности, свечению или требуемому свойству.</li><li>Проверь превью и применение на объекте.</li></ol>
       <figure><a class="image-link" href="assets/materials.webp"><img src="assets/materials.webp" width="1163" height="707" loading="lazy" alt="Граф материала Mat Scene color с узлами волн и цветом сцены"></a><figcaption>Пример графа: цвет сцены и эффект кругов на воде.</figcaption></figure>
+      <figure><a class="image-link" href="assets/material-ui.webp"><img src="assets/material-ui.webp" width="1609" height="1000" loading="lazy" alt="Материал вывески автосалона: узел UI, операции над цветом и превью"></a><figcaption>Пример Mat АВТОСАЛОН: UI как источник материала и отображение вывески в превью.</figcaption></figure>
       <p>Официальная сцена Materials показывает прозрачность, зеркала, преломление, UV-эффекты и другие свойства. Отражения и повторные отрисовки увеличивают нагрузку; проверяй результат на целевых устройствах.</p>
     </section>
     <section class="doc-section" id="logic"><h2>Графы поведения</h2>
@@ -44,6 +46,7 @@
     <section class="doc-section" id="scenes"><h2>Демосцены и Play</h2>
       <p>В разделе «Официальные» есть самостоятельные сцены, созданные для демонстрации инструментов. Изучай их структуру и пробуй Play.</p>
       <figure><a class="image-link" href="assets/city.webp"><img src="assets/city.webp" width="1304" height="998" loading="lazy" alt="City: персонаж в городе, станции и интерактивные объекты"></a><figcaption>City — демонстрация совместной работы логики, материалов, движения и сцены.</figcaption></figure>
+      <figure><a class="image-link" href="assets/city-overview.webp"><img src="assets/city-overview.webp" width="2048" height="1040" loading="lazy" alt="Сцена City с общего ракурса редакторской камеры"></a><figcaption>City в редакторе: многоуровневые улицы, транспорт и библиотека объектов. Реальный снимок.</figcaption></figure>
       <ul><li><strong>City:</strong> город, станции, транспорт, персонаж, залы материалов и графов. Взаимодействие в сцене подсказывается в Play.</li><li><strong>Character, Rolling, Vehicle:</strong> движение персонажа, шара и автомобиля.</li><li><strong>Logic, Materials:</strong> классы и графы поведения, примеры поверхностей и эффектов.</li><li><strong>Train, Planet:</strong> движение по сплайнам и работа с большими пространственными масштабами.</li></ul>
       <figure><a class="image-link" href="assets/physics.webp"><img src="assets/physics.webp" width="1469" height="812" loading="lazy" alt="Тестовая сцена с персонажем, кнопкой, дверью и платформами"></a><figcaption>Отдельные элементы взаимодействия: персонаж, механизм, кнопка и платформы.</figcaption></figure>
       <p>В Play проверяй положение, движение, физические взаимодействия и сценарии. Возвращайся в редактор перед изменениями проекта.</p>
@@ -57,15 +60,16 @@
       <p>Сохранение файлов, локальный коммит и отправка на GitHub — разные действия. Проверяй состояние каждого отдельно.</p>
       <ul><li><strong>Файлы:</strong> текущее состояние записывается в рабочую папку.</li><li><strong>Коммит:</strong> фиксирует выбранные изменения в локальной истории.</li><li><strong>Push / Pull:</strong> отправляет или получает версию проекта после настройки удалённого репозитория.</li></ul>
       <p>Перед Pull или обновлением редактора сохрани отдельную копию важного проекта. Резервные копии могут отображаться в списке проектов из папки <code>backups</code>; сначала открой нужную копию и проверь её. Не публикуй токены, пароли и приватные данные в issue или коммиты.</p>
-      <figure><a class="image-link" href="assets/workspace-folder.png"><img src="assets/workspace-folder.png" loading="lazy" alt="Пример диалога подключения рабочей папки проектов в предыдущей версии"></a><figcaption>Диалог выбора папки в предыдущей версии. Вид будет обновлён по новому снимку экрана.</figcaption></figure>
+      <figure><a class="image-link" href="assets/workspace-folder.png"><img src="assets/workspace-folder.png" loading="lazy" alt="Пример диалога подключения рабочей папки проектов в предыдущей версии"></a><figcaption>Диалог выбора папки в предыдущей версии; внешний вид зависит от сборки.</figcaption></figure>
     </section>
     <section class="doc-section" id="publish"><h2>Публикация своих проектов</h2>
       <p>В ITStudio есть путь от визуального проекта до отдельного результата: веб-страницы или сборки игры. Это отличается от установки самого редактора.</p>
-      <ol><li>Сохрани проект и проверь его в Play или предпросмотре.</li><li>Открой окно публикации и выбери доступную цель.</li><li>Для нативной игры выбери предлагаемый компилятор. Сервер компилирует логику в C++ и собирает приложение с ресурсами проекта.</li><li>Дождись завершения задачи, скачай результат, распакуй при необходимости и проверь на целевой платформе. Для Android результатом сборки может быть APK.</li></ol>
+      <figure><a class="image-link" href="assets/publishing.webp"><img src="assets/publishing.webp" width="1138" height="681" loading="lazy" alt="Реальный мастер публикации ITStudio на этапе выбора профиля"></a><figcaption>Мастер публикации: платформы сверху, пять этапов настройки в центре и состояние сборки и выкладки снизу.</figcaption></figure>
+      <ol><li>Сохрани проект и проверь его в Play или предпросмотре.</li><li>Открой «Публикация» и отметь нужную доступную платформу: Web, Android, Windows или Linux.</li><li>В мастере настрой профиль, метаданные, компилятор, бандл и хост по необходимости. Для нативной игры сервер компилирует логику в C++ и собирает приложение с ресурсами.</li><li>Следи за состояниями сборки, артефакта, хоста и деплоя. После успеха скачай результат либо выполни доступную выкладку на настроенный хост; проверь его на целевой платформе. Для Android результатом может быть APK.</li></ol>
       <p class="callout">Сборка зависит от доступных серверных компиляторов, kit'ов платформы и версии приложения. Не все цели могут быть доступны одновременно. Не отправляй секретные данные в ресурсы публикации.</p>
     </section>
     <section class="doc-section" id="releases"><h2>Сборки и обновления</h2>
-      <p>Редактор развивается для Web, Windows, Linux и Android. Проверяй текущую доступность на <a href="https://cat-lab.ru/">странице редактора</a> и в <a href="https://github.com/G-Freeman/ITStudio-public/releases">GitHub Releases</a>. Автоматически создаваемые GitHub архивы Source code относятся к публичному сайту и документации, а не к установщику редактора.</p>
+      <p>Редактор развивается для Web, Windows, Linux и Android. Постоянные адреса последних опубликованных пакетов: <a href="https://cat-lab.ru/">Web</a>, <a href="https://cat-lab.ru/downloads/ITStudio-Windows.zip">Windows ZIP</a>, <a href="https://cat-lab.ru/downloads/ITStudio-Linux.tar.gz">Linux TAR.GZ</a>, <a href="https://cat-lab.ru/downloads/ITStudio-Android.apk">Android APK</a>. Файлы обновляются после успешной выкладки соответствующей платформы. См. также <a href="https://github.com/G-Freeman/ITStudio-public/releases">GitHub Releases</a>. Автоматически создаваемые GitHub архивы Source code относятся к публичному сайту и документации, а не к установщику редактора.</p>
       <p>Перед обновлением сохрани проект, сделай копию рабочей папки, ознакомься с изменениями и проверь копию в новой версии. Для отчёта об ошибке укажи версию, ОС, шаги воспроизведения и при возможности снимок без приватных данных.</p>
       <p><a href="https://github.com/G-Freeman/ITStudio-public/issues">Сообщить об ошибке или предложить улучшение</a>.</p>
     </section>
