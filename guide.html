@@ -4,14 +4,14 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Руководство ITStudio: проекты, моделирование, материалы, графы поведения, демосцены, Web и публикация.">
   <meta name="theme-color" content="#101113">
-  <link rel="canonical" href="https://g-freeman.github.io/ITStudio-public/guide.html"><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261225-2">
+  <link rel="canonical" href="https://g-freeman.github.io/ITStudio-public/guide.html"><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261225-3">
   <title>Документация — ITStudio</title>
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
 <header class="header wrap"><a class="brand" href="./"><img src="assets/mark.svg" width="32" height="32" alt="">ITStudio</a><nav aria-label="Основная навигация"><a href="./">Сайт проекта</a><a href="https://github.com/G-Freeman/ITStudio-public/wiki">GitHub Wiki</a><a href="https://github.com/G-Freeman/ITStudio-public/releases">Выпуски</a><a class="button small primary" href="https://cat-lab.ru/">Открыть редактор</a></nav></header>
 <div class="docs-shell wrap">
-  <aside class="docs-nav" aria-label="Содержание"><h2>Руководство</h2><a href="#start">Первые шаги</a><a href="#editor">Рабочая среда</a><a href="#modeling">3D-моделирование</a><a href="#materials">Графы материалов</a><a href="#logic">Графы поведения</a><a href="#scenes">Демосцены и Play</a><a href="#web">Интерфейсы и Web</a><a href="#projects">Проекты и Git</a><a href="#publish">Публикация</a><a href="#releases">Сборки и обновления</a></aside>
+  <aside class="docs-nav" aria-label="Содержание"><h2>Руководство</h2><a href="#start">Первые шаги</a><a href="#editor">Рабочая среда</a><a href="#modeling">3D-моделирование</a><a href="#controls">Визуальные инструменты</a><a href="#splines">Сплайны и маршруты</a><a href="#materials">Графы материалов</a><a href="#logic">Графы поведения</a><a href="#scenes">Демосцены и Play</a><a href="#physics">Физика и механизмы</a><a href="#diagnostics">Диагностика</a><a href="#web">Интерфейсы и Web</a><a href="#projects">Проекты и Git</a><a href="#publish">Публикация</a><a href="#releases">Сборки и обновления</a></aside>
   <main class="docs-main" id="main">
     <p class="kicker">ITStudio · Документация</p><h1>От первого проекта<br>до публикации.</h1><p class="lead">Обзор реальных возможностей редактора и практические маршруты. Интерфейс развивается: отдельные подписи и расположение элементов могут отличаться в вашей сборке.</p>
     <section class="doc-section" id="start"><h2>Первые шаги</h2>
@@ -29,6 +29,17 @@
       <ol><li>Создай или выдели объект с мешем и войди в режим правки меша.</li><li>Выбери тип элементов и нужную грань, ребро или вершину.</li><li>Попробуй перемещение (<kbd>G</kbd>), выдавливание (<kbd>E</kbd>), отступ (<kbd>I</kbd>) и фаску (<kbd>Ctrl+B</kbd>). Доступность операции зависит от выделения.</li><li>Для плавного изменения соседних вершин воспользуйся мягким выделением; для симметрии — зеркалом. Следи за рецептом меша в инспекторе и проверяй результат каждого шага.</li></ol>
       <figure><a class="image-link" href="assets/modeling.webp"><img src="assets/modeling.webp" width="1047" height="725" loading="lazy" alt="Мягкое выделение и масштаб области редактирования на меше"></a><figcaption>Активная правка граней и мягкое выделение.</figcaption></figure>
       <p>Горячие клавиши выше соответствуют интерфейсу на снимке. Если сочетание изменилось, ориентируйся на подсказки самой сборки.</p>
+    </section>
+
+    <section class="doc-section" id="controls"><h2>Визуальные инструменты</h2>
+      <p>Инспектор превращает параметры в наглядные схемы: угол камеры, вектор, расстояния, положение элементов и направление раскладки. Это позволяет видеть смысл изменений непосредственно в контроле.</p>
+      <div class="control-gallery"><figure><a class="image-link" href="assets/camera-control.webp"><img src="assets/camera-control.webp" width="245" height="151" loading="lazy" alt="Визуальная настройка поля зрения и дальности камеры"></a><figcaption>Камера: поле зрения и ближняя/дальняя границы.</figcaption></figure><figure><a class="image-link" href="assets/path-copies.webp"><img src="assets/path-copies.webp" width="236" height="99" loading="lazy" alt="Контрол копий вдоль пути"></a><figcaption>Копии вдоль пути: визуальное представление распределения.</figcaption></figure><figure><a class="image-link" href="assets/spacing-control.webp"><img src="assets/spacing-control.webp" width="236" height="211" loading="lazy" alt="Визуальное редактирование интервала"></a><figcaption>Интервалы и расположение элементов внутри контейнера.</figcaption></figure><figure><a class="image-link" href="assets/flex-control.webp"><img src="assets/flex-control.webp" width="249" height="223" loading="lazy" alt="Панель Flex-раскладки"></a><figcaption>Flex: направление, распределение, выравнивание и перенос.</figcaption></figure><figure><a class="image-link" href="assets/route-control.webp"><img src="assets/route-control.webp" width="240" height="229" loading="lazy" alt="Предпросмотр маршрута в 3D с точками и временной шкалой"></a><figcaption>Маршрут: точки, проекция, шкала и управление предпросмотром.</figcaption></figure></div>
+      <p>Для камеры проверь поле зрения и диапазон видимости. Для 2D-контейнера выбери направление Flex, распределение и выравнивание, проверь интервалы и перенос на разных размерах. В 3D контролы векторов помогают ориентироваться в направлениях и координатах.</p>
+    </section>
+    <section class="doc-section" id="splines"><h2>Моделирование по сплайнам и маршруты</h2>
+      <p>Кривая служит основой для размещения повторяющихся элементов: например, одинаковых конструктивных модулей вдоль поворота. Копии вдоль пути позволяют работать с формой и распределением отдельно от единичного модуля.</p>
+      <figure><a class="image-link" href="assets/spline-modeling.webp"><img src="assets/spline-modeling.webp" width="1362" height="1025" loading="lazy" alt="Повторяющиеся белые прямоугольные модули на изогнутом пути"></a><figcaption>Реальная геометрия: повторение модели вдоль кривой.</figcaption></figure>
+      <p>Маршрут можно исследовать в отдельной визуальной схеме: точки, проекции 3D / XY / XZ / ZY и предпросмотр движения. Проверяй форму кривой, интервалы между копиями и итоговую геометрию в сцене.</p>
     </section>
     <section class="doc-section" id="materials"><h2>Графы материалов</h2>
       <p>Материал — граф узлов, который вычисляет свойства поверхности из текстур, координат, цвета, времени и других входов.</p>
@@ -50,6 +61,18 @@
       <ul><li><strong>City:</strong> город, станции, транспорт, персонаж, залы материалов и графов. Взаимодействие в сцене подсказывается в Play.</li><li><strong>Character, Rolling, Vehicle:</strong> движение персонажа, шара и автомобиля.</li><li><strong>Logic, Materials:</strong> классы и графы поведения, примеры поверхностей и эффектов.</li><li><strong>Train, Planet:</strong> движение по сплайнам и работа с большими пространственными масштабами.</li></ul>
       <figure><a class="image-link" href="assets/physics.webp"><img src="assets/physics.webp" width="1469" height="812" loading="lazy" alt="Тестовая сцена с персонажем, кнопкой, дверью и платформами"></a><figcaption>Отдельные элементы взаимодействия: персонаж, механизм, кнопка и платформы.</figcaption></figure>
       <p>В Play проверяй положение, движение, физические взаимодействия и сценарии. Возвращайся в редактор перед изменениями проекта.</p>
+    </section>
+
+    <section class="doc-section" id="physics"><h2>Физика и механизмы</h2>
+      <p>Физические тела, связи, пружины и подвесы можно изучать на демонстрационных стендах. Визуальные обозначения связей помогают понять, какие объекты взаимодействуют.</p>
+      <figure><a class="image-link" href="assets/mechanisms.webp"><img src="assets/mechanisms.webp" width="903" height="786" loading="lazy" alt="Физический стенд с пружинами, подвесным грузом, маятником и платформой"></a><figcaption>Реальный тестовый стенд: пружины, подвесы и платформы с обозначениями связей.</figcaption></figure>
+      <p>Запусти Play, наблюдай движение и взаимодействия тел. При изменении массы, связей или других параметров сравни поведение до и после в одинаковых условиях.</p>
+    </section>
+    <section class="doc-section" id="diagnostics"><h2>Диагностика производительности</h2>
+      <p>Встроенная диагностика показывает время кадра, задержки, работу редактора, обработку действий, обновление сцены, движение, физику, подготовку изображения и работу видеокарты.</p>
+      <figure><a class="image-link" href="assets/diagnostics.webp"><img src="assets/diagnostics.webp" width="1488" height="768" loading="lazy" alt="Реальная панель диагностики с графиком времени кадра, историей и отдельными этапами"></a><figcaption>Снимок конкретного сеанса диагностики: значения зависят от сцены, оборудования и выполненных действий.</figcaption></figure>
+      <ol><li>Воспроизведи действие, вызывающее задержку, и сравни график времени кадра с отдельными этапами.</li><li>Используй паузу, масштаб и историю, чтобы рассмотреть интересующий интервал.</li><li>Сопоставь задержки с самыми долгими кадрами и замерами GPU по проходам.</li><li>Скопируй или скачай отчёт для анализа, предварительно проверив его на приватные данные.</li></ol>
+      <p class="callout">Совпадение событий по времени само по себе не доказывает причину задержки. Числа на снимке не являются заявленными показателями производительности ITStudio.</p>
     </section>
     <section class="doc-section" id="web"><h2>Интерфейсы и Web</h2>
       <ol><li>Перейди в 2D и создай страницу или фрейм.</li><li>Добавь текст, изображения и контейнеры; настрой вложенность, размеры и раскладку.</li><li>Проверь один макет на разных размерах экрана и убедись, что содержимое не выходит за границы.</li><li>В окне публикации выбери соответствующую веб-цель, если она доступна в сборке, и проверь экспорт в отдельном браузере.</li></ol>

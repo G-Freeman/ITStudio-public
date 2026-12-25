@@ -15,6 +15,10 @@
 | [Логика](https://g-freeman.github.io/ITStudio-public/guide.html#logic) | Собирать классы и поведение объектов графами: события, функции, переменные, наследование и таймеры. |
 | [Сцены и Play](https://g-freeman.github.io/ITStudio-public/guide.html#scenes) | Проверять интерактивность, движение, персонажей, транспорт и физические взаимодействия. |
 | [Интерфейсы и Web](https://g-freeman.github.io/ITStudio-public/guide.html#web) | Проектировать адаптивные страницы и экспортировать реальный HTML. |
+| [Визуальные инструменты](https://g-freeman.github.io/ITStudio-public/guide.html#controls) | Интерактивно настраивать камеру, векторы, интервалы и Flex-раскладку. |
+| [Сплайны и маршруты](https://g-freeman.github.io/ITStudio-public/guide.html#splines) | Моделировать повторяющиеся элементы вдоль кривой и исследовать движение по маршрутам. |
+| [Физика](https://g-freeman.github.io/ITStudio-public/guide.html#physics) | Исследовать пружины, подвесы, связи и динамику тел. |
+| [Диагностика](https://g-freeman.github.io/ITStudio-public/guide.html#diagnostics) | Изучать время кадра, задержки, работу GPU и отчёты. |
 | [Проекты и публикация](https://g-freeman.github.io/ITStudio-public/guide.html#publish) | Работать с библиотекой, файлами проекта и Git, собирать результат для доступных целей. |
 
 ![Художественная визуализация демонстрационной сцены City](./assets/city-art.webp)

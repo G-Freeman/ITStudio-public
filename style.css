@@ -101,6 +101,10 @@ h3 { font-weight:650; line-height:1.25; letter-spacing:-.025em; font-size:23px; 
 .doc-section li+li { margin-top:7px; }
 .doc-section figure { background:var(--panel); border:1px solid var(--line); overflow:hidden; border-radius:8px; margin:21px 0; }
 .doc-section figure img { width:100%; }
+.control-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:21px 0; align-items:start; }
+.control-gallery figure { margin:0; }
+.control-gallery .image-link { min-height:170px; display:flex; align-items:center; justify-content:center; padding:14px; background:#101113; }
+.control-gallery figure img { width:auto; max-width:100%; height:auto; }
 .doc-section a:not(.image-link) { color:var(--orange); text-decoration:underline; }
 .doc-section .callout { padding:15px 19px; border-left:3px solid var(--orange); background:var(--panel); margin:18px 0; }
 kbd,code { font-family:Consolas,monospace; background:#24262b; border-radius:4px; padding:2px 5px; font-size:.9em; }
