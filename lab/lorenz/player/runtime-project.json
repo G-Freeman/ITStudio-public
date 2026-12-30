@@ -1,0 +1,3513 @@
+{
+  "contractVersion": 1,
+  "projectId": "lorenz-lab-01",
+  "sourceRevision": "{\"rootOrder\":[\"obj-40\",\"obj-41\",\"obj-42\"],\"materialAssets\":[{\"id\":\"assets/scripts/LorenzA.itscript\",\"label\":\"LorenzA\",\"enabled\":true,\"parentId\":null,\"components\":[{\"type\":\"logic-script\",\"state\":{\"variables\":[{\"id\":\"sigma\",\"name\":\"Sigma\",\"type\":\"number\",\"value\":10},{\"id\":\"rho\",\"name\":\"Rho\",\"type\":\"number\",\"value\":28},{\"id\":\"beta\",\"name\":\"Beta\",\"type\":\"number\",\"value\":2.6666666666666665},{\"id\":\"speed\",\"name\":\"Time scale\",\"type\":\"number\",\"value\":1.5},{\"id\":\"limit\",\"name\":\"Trail length\",\"type\":\"number\",\"value\":600},{\"id\":\"state\",\"name\":\"Point\",\"type\":\"vector\",\"value\":[1,1,1]},{\"id\":\"mid\",\"name\":\"Midpoint\",\"type\":\"vector\",\"value\":[0,0,0]},{\"id\":\"carry\",\"name\":\"Fraction\",\"type\":\"number\",\"value\":1e-7},{\"id\":\"steps\",\"name\":\"Steps\",\"type\":\"number\",\"value\":0},{\"id\":\"cursor\",\"name\":\"Cursor\",\"type\":\"number\",\"value\":-1},{\"id\":\"trail\",\"name\":\"Trail\",\"type\":\"array:object\",\"value\":[]}],\"graph\":{\"version\":1,\"nodes\":[{\"id\":\"note-clock\",\"type\":\"comment\",\"x\":-36,\"y\":-70.3,\"params\":{\"text\":\"01   /   Время · 200 шагов на модельную секунду\",\"width\":2430,\"height\":820}},{\"id\":\"tick\",\"type\":\"onTick\",\"x\":0,\"y\":0},{\"id\":\"rate\",\"type\":\"getVariable\",\"x\":0,\"y\":190,\"params\":{\"variable\":\"speed\"}},{\"id\":\"dt\",\"type\":\"multiply\",\"x\":300,\"y\":190},{\"id\":\"count\",\"type\":\"multiply\",\"x\":600,\"y\":190,\"params\":{\"in.b\":200}},{\"id\":\"frac\",\"type\":\"getVariable\",\"x\":600,\"y\":380,\"params\":{\"variable\":\"carry\"}},{\"id\":\"sum\",\"type\":\"add\",\"x\":900,\"y\":190},{\"id\":\"cap\",\"type\":\"min\",\"x\":1200,\"y\":190,\"params\":{\"in.b\":20}},{\"id\":\"whole\",\"type\":\"floor\",\"x\":1500,\"y\":190},{\"id\":\"saveN\",\"type\":\"setVariable\",\"x\":1500,\"y\":0,\"params\":{\"variable\":\"steps\"}},{\"id\":\"left\",\"type\":\"subtract\",\"x\":1800,\"y\":190},{\"id\":\"saveF\",\"type\":\"setVariable\",\"x\":1800,\"y\":0,\"params\":{\"variable\":\"carry\"}},{\"id\":\"loop\",\"type\":\"forLoop\",\"x\":2100,\"y\":0,\"params\":{\"in.first\":1}},{\"id\":\"note-k1\",\"type\":\"comment\",\"x\":2664.0000000000005,\"y\":-70.3,\"params\":{\"text\":\"02   /   Полушаг · оценка в середине интервала\",\"width\":2430,\"height\":1200}},{\"id\":\"k1input\",\"type\":\"getVariable\",\"x\":2700,\"y\":380,\"params\":{\"variable\":\"state\"}},{\"id\":\"k1split\",\"type\":\"breakVector\",\"x\":3000,\"y\":380},{\"id\":\"k1s\",\"type\":\"getVariable\",\"x\":3300,\"y\":190,\"params\":{\"variable\":\"sigma\"}},{\"id\":\"k1r\",\"type\":\"getVariable\",\"x\":3000,\"y\":570,\"params\":{\"variable\":\"rho\"}},{\"id\":\"k1b\",\"type\":\"getVariable\",\"x\":3000,\"y\":950,\"params\":{\"variable\":\"beta\"}},{\"id\":\"k1yx\",\"type\":\"subtract\",\"x\":3300,\"y\":380},{\"id\":\"k1dx\",\"type\":\"multiply\",\"x\":3600,\"y\":190},{\"id\":\"k1rz\",\"type\":\"subtract\",\"x\":3300,\"y\":570},{\"id\":\"k1prod\",\"type\":\"multiply\",\"x\":3600,\"y\":570},{\"id\":\"k1dy\",\"type\":\"subtract\",\"x\":3900,\"y\":570},{\"id\":\"k1xy\",\"type\":\"multiply\",\"x\":3300,\"y\":760},{\"id\":\"k1bz\",\"type\":\"multiply\",\"x\":3300,\"y\":950},{\"id\":\"k1dz\",\"type\":\"subtract\",\"x\":3600,\"y\":760},{\"id\":\"k1d\",\"type\":\"makeVector\",\"x\":1500,\"y\":380},{\"id\":\"k1inc\",\"type\":\"scaleVector\",\"x\":1800,\"y\":380,\"params\":{\"in.scale\":0.0025}},{\"id\":\"k1base\",\"type\":\"getVariable\",\"x\":1800,\"y\":190,\"params\":{\"variable\":\"state\"}},{\"id\":\"k1next\",\"type\":\"addVector\",\"x\":2100,\"y\":380},{\"id\":\"k1store\",\"type\":\"setVariable\",\"x\":2100,\"y\":0,\"params\":{\"variable\":\"mid\"}},{\"id\":\"note-k2\",\"type\":\"comment\",\"x\":5364,\"y\":-70.3,\"params\":{\"text\":\"03   /   Метод средней точки · шаг 0,005\",\"width\":2430,\"height\":1200}},{\"id\":\"k2input\",\"type\":\"getVariable\",\"x\":5400,\"y\":380,\"params\":{\"variable\":\"mid\"}},{\"id\":\"k2split\",\"type\":\"breakVector\",\"x\":5700,\"y\":380},{\"id\":\"k2s\",\"type\":\"getVariable\",\"x\":6000,\"y\":190,\"params\":{\"variable\":\"sigma\"}},{\"id\":\"k2r\",\"type\":\"getVariable\",\"x\":5700,\"y\":570,\"params\":{\"variable\":\"rho\"}},{\"id\":\"k2b\",\"type\":\"getVariable\",\"x\":5700,\"y\":950,\"params\":{\"variable\":\"beta\"}},{\"id\":\"k2yx\",\"type\":\"subtract\",\"x\":6000,\"y\":380},{\"id\":\"k2dx\",\"type\":\"multiply\",\"x\":6300,\"y\":190},{\"id\":\"k2rz\",\"type\":\"subtract\",\"x\":6000,\"y\":570},{\"id\":\"k2prod\",\"type\":\"multiply\",\"x\":6300,\"y\":570},{\"id\":\"k2dy\",\"type\":\"subtract\",\"x\":6600,\"y\":570},{\"id\":\"k2xy\",\"type\":\"multiply\",\"x\":6000,\"y\":760},{\"id\":\"k2bz\",\"type\":\"multiply\",\"x\":6000,\"y\":950},{\"id\":\"k2dz\",\"type\":\"subtract\",\"x\":6300,\"y\":760},{\"id\":\"k2d\",\"type\":\"makeVector\",\"x\":1500,\"y\":380},{\"id\":\"k2inc\",\"type\":\"scaleVector\",\"x\":1800,\"y\":380,\"params\":{\"in.scale\":0.005}},{\"id\":\"k2base\",\"type\":\"getVariable\",\"x\":1800,\"y\":190,\"params\":{\"variable\":\"state\"}},{\"id\":\"k2next\",\"type\":\"addVector\",\"x\":2100,\"y\":380},{\"id\":\"k2store\",\"type\":\"setVariable\",\"x\":2100,\"y\":0,\"params\":{\"variable\":\"state\"}},{\"id\":\"note-draw\",\"type\":\"comment\",\"x\":8064,\"y\":-70.3,\"params\":{\"text\":\"04   /   Траектория · повторное использование маркеров\",\"width\":2430,\"height\":1200}},{\"id\":\"scale\",\"type\":\"scaleVector\",\"x\":8100,\"y\":190,\"params\":{\"in.scale\":12}},{\"id\":\"head\",\"type\":\"setPosition\",\"x\":8400,\"y\":0},{\"id\":\"ix\",\"type\":\"getVariable\",\"x\":8100,\"y\":570,\"params\":{\"variable\":\"cursor\"}},{\"id\":\"nextix\",\"type\":\"add\",\"x\":8400,\"y\":570,\"params\":{\"in.b\":1}},{\"id\":\"max\",\"type\":\"getVariable\",\"x\":8400,\"y\":760,\"params\":{\"variable\":\"limit\"}},{\"id\":\"wrap\",\"type\":\"modulo\",\"x\":8700,\"y\":570},{\"id\":\"advance\",\"type\":\"setVariable\",\"x\":8700,\"y\":0,\"params\":{\"variable\":\"cursor\"}},{\"id\":\"pool\",\"type\":\"getVariable\",\"x\":8400,\"y\":380,\"params\":{\"variable\":\"trail\"}},{\"id\":\"len\",\"type\":\"arrayLength\",\"x\":8700,\"y\":380},{\"id\":\"room\",\"type\":\"less\",\"x\":9000,\"y\":380},{\"id\":\"branch\",\"type\":\"branch\",\"x\":9000,\"y\":0},{\"id\":\"make\",\"type\":\"spawnObject\",\"x\":9300,\"y\":0,\"params\":{\"asset\":\"dot-A\"}},{\"id\":\"store\",\"type\":\"getVariable\",\"x\":9300,\"y\":190,\"params\":{\"variable\":\"trail\"}},{\"id\":\"push\",\"type\":\"arrayAdd\",\"x\":9600,\"y\":0},{\"id\":\"read\",\"type\":\"getVariable\",\"x\":9300,\"y\":570,\"params\":{\"variable\":\"trail\"}},{\"id\":\"idx\",\"type\":\"getVariable\",\"x\":9300,\"y\":760,\"params\":{\"variable\":\"cursor\"}},{\"id\":\"at\",\"type\":\"arrayGet\",\"x\":9600,\"y\":570},{\"id\":\"reuse\",\"type\":\"setPosition\",\"x\":9900,\"y\":380}],\"links\":[{\"id\":\"tick.delta>dt.a\",\"from\":{\"node\":\"tick\",\"output\":\"delta\"},\"to\":{\"node\":\"dt\",\"input\":\"a\"}},{\"id\":\"rate.value>dt.b\",\"from\":{\"node\":\"rate\",\"output\":\"value\"},\"to\":{\"node\":\"dt\",\"input\":\"b\"}},{\"id\":\"dt.value>count.a\",\"from\":{\"node\":\"dt\",\"output\":\"value\"},\"to\":{\"node\":\"count\",\"input\":\"a\"}},{\"id\":\"count.value>sum.a\",\"from\":{\"node\":\"count\",\"output\":\"value\"},\"to\":{\"node\":\"sum\",\"input\":\"a\"}},{\"id\":\"frac.value>sum.b\",\"from\":{\"node\":\"frac\",\"output\":\"value\"},\"to\":{\"node\":\"sum\",\"input\":\"b\"}},{\"id\":\"sum.value>cap.a\",\"from\":{\"node\":\"sum\",\"output\":\"value\"},\"to\":{\"node\":\"cap\",\"input\":\"a\"}},{\"id\":\"cap.value>whole.a\",\"from\":{\"node\":\"cap\",\"output\":\"value\"},\"to\":{\"node\":\"whole\",\"input\":\"a\"}},{\"id\":\"whole.value>saveN.value\",\"from\":{\"node\":\"whole\",\"output\":\"value\"},\"to\":{\"node\":\"saveN\",\"input\":\"value\"}},{\"id\":\"cap.value>left.a\",\"from\":{\"node\":\"cap\",\"output\":\"value\"},\"to\":{\"node\":\"left\",\"input\":\"a\"}},{\"id\":\"saveN.value>left.b\",\"from\":{\"node\":\"saveN\",\"output\":\"value\"},\"to\":{\"node\":\"left\",\"input\":\"b\"}},{\"id\":\"left.value>saveF.value\",\"from\":{\"node\":\"left\",\"output\":\"value\"},\"to\":{\"node\":\"saveF\",\"input\":\"value\"}},{\"id\":\"saveN.value>loop.last\",\"from\":{\"node\":\"saveN\",\"output\":\"value\"},\"to\":{\"node\":\"loop\",\"input\":\"last\"}},{\"id\":\"tick.then>saveN.exec\",\"from\":{\"node\":\"tick\",\"output\":\"then\"},\"to\":{\"node\":\"saveN\",\"input\":\"exec\"}},{\"id\":\"saveN.then>saveF.exec\",\"from\":{\"node\":\"saveN\",\"output\":\"then\"},\"to\":{\"node\":\"saveF\",\"input\":\"exec\"}},{\"id\":\"saveF.then>loop.exec\",\"from\":{\"node\":\"saveF\",\"output\":\"then\"},\"to\":{\"node\":\"loop\",\"input\":\"exec\"}},{\"id\":\"k1input.value>k1split.value\",\"from\":{\"node\":\"k1input\",\"output\":\"value\"},\"to\":{\"node\":\"k1split\",\"input\":\"value\"}},{\"id\":\"k1split.y>k1yx.a\",\"from\":{\"node\":\"k1split\",\"output\":\"y\"},\"to\":{\"node\":\"k1yx\",\"input\":\"a\"}},{\"id\":\"k1split.x>k1yx.b\",\"from\":{\"node\":\"k1split\",\"output\":\"x\"},\"to\":{\"node\":\"k1yx\",\"input\":\"b\"}},{\"id\":\"k1s.value>k1dx.a\",\"from\":{\"node\":\"k1s\",\"output\":\"value\"},\"to\":{\"node\":\"k1dx\",\"input\":\"a\"}},{\"id\":\"k1yx.value>k1dx.b\",\"from\":{\"node\":\"k1yx\",\"output\":\"value\"},\"to\":{\"node\":\"k1dx\",\"input\":\"b\"}},{\"id\":\"k1r.value>k1rz.a\",\"from\":{\"node\":\"k1r\",\"output\":\"value\"},\"to\":{\"node\":\"k1rz\",\"input\":\"a\"}},{\"id\":\"k1split.z>k1rz.b\",\"from\":{\"node\":\"k1split\",\"output\":\"z\"},\"to\":{\"node\":\"k1rz\",\"input\":\"b\"}},{\"id\":\"k1split.x>k1prod.a\",\"from\":{\"node\":\"k1split\",\"output\":\"x\"},\"to\":{\"node\":\"k1prod\",\"input\":\"a\"}},{\"id\":\"k1rz.value>k1prod.b\",\"from\":{\"node\":\"k1rz\",\"output\":\"value\"},\"to\":{\"node\":\"k1prod\",\"input\":\"b\"}},{\"id\":\"k1prod.value>k1dy.a\",\"from\":{\"node\":\"k1prod\",\"output\":\"value\"},\"to\":{\"node\":\"k1dy\",\"input\":\"a\"}},{\"id\":\"k1split.y>k1dy.b\",\"from\":{\"node\":\"k1split\",\"output\":\"y\"},\"to\":{\"node\":\"k1dy\",\"input\":\"b\"}},{\"id\":\"k1split.x>k1xy.a\",\"from\":{\"node\":\"k1split\",\"output\":\"x\"},\"to\":{\"node\":\"k1xy\",\"input\":\"a\"}},{\"id\":\"k1split.y>k1xy.b\",\"from\":{\"node\":\"k1split\",\"output\":\"y\"},\"to\":{\"node\":\"k1xy\",\"input\":\"b\"}},{\"id\":\"k1b.value>k1bz.a\",\"from\":{\"node\":\"k1b\",\"output\":\"value\"},\"to\":{\"node\":\"k1bz\",\"input\":\"a\"}},{\"id\":\"k1split.z>k1bz.b\",\"from\":{\"node\":\"k1split\",\"output\":\"z\"},\"to\":{\"node\":\"k1bz\",\"input\":\"b\"}},{\"id\":\"k1xy.value>k1dz.a\",\"from\":{\"node\":\"k1xy\",\"output\":\"value\"},\"to\":{\"node\":\"k1dz\",\"input\":\"a\"}},{\"id\":\"k1bz.value>k1dz.b\",\"from\":{\"node\":\"k1bz\",\"output\":\"value\"},\"to\":{\"node\":\"k1dz\",\"input\":\"b\"}},{\"id\":\"k1dx.value>k1d.x\",\"from\":{\"node\":\"k1dx\",\"output\":\"value\"},\"to\":{\"node\":\"k1d\",\"input\":\"x\"}},{\"id\":\"k1dy.value>k1d.y\",\"from\":{\"node\":\"k1dy\",\"output\":\"value\"},\"to\":{\"node\":\"k1d\",\"input\":\"y\"}},{\"id\":\"k1dz.value>k1d.z\",\"from\":{\"node\":\"k1dz\",\"output\":\"value\"},\"to\":{\"node\":\"k1d\",\"input\":\"z\"}},{\"id\":\"k1d.value>k1inc.value\",\"from\":{\"node\":\"k1d\",\"output\":\"value\"},\"to\":{\"node\":\"k1inc\",\"input\":\"value\"}},{\"id\":\"k1base.value>k1next.a\",\"from\":{\"node\":\"k1base\",\"output\":\"value\"},\"to\":{\"node\":\"k1next\",\"input\":\"a\"}},{\"id\":\"k1inc.value>k1next.b\",\"from\":{\"node\":\"k1inc\",\"output\":\"value\"},\"to\":{\"node\":\"k1next\",\"input\":\"b\"}},{\"id\":\"k1next.value>k1store.value\",\"from\":{\"node\":\"k1next\",\"output\":\"value\"},\"to\":{\"node\":\"k1store\",\"input\":\"value\"}},{\"id\":\"loop.body>k1store.exec\",\"from\":{\"node\":\"loop\",\"output\":\"body\"},\"to\":{\"node\":\"k1store\",\"input\":\"exec\"}},{\"id\":\"k2input.value>k2split.value\",\"from\":{\"node\":\"k2input\",\"output\":\"value\"},\"to\":{\"node\":\"k2split\",\"input\":\"value\"}},{\"id\":\"k2split.y>k2yx.a\",\"from\":{\"node\":\"k2split\",\"output\":\"y\"},\"to\":{\"node\":\"k2yx\",\"input\":\"a\"}},{\"id\":\"k2split.x>k2yx.b\",\"from\":{\"node\":\"k2split\",\"output\":\"x\"},\"to\":{\"node\":\"k2yx\",\"input\":\"b\"}},{\"id\":\"k2s.value>k2dx.a\",\"from\":{\"node\":\"k2s\",\"output\":\"value\"},\"to\":{\"node\":\"k2dx\",\"input\":\"a\"}},{\"id\":\"k2yx.value>k2dx.b\",\"from\":{\"node\":\"k2yx\",\"output\":\"value\"},\"to\":{\"node\":\"k2dx\",\"input\":\"b\"}},{\"id\":\"k2r.value>k2rz.a\",\"from\":{\"node\":\"k2r\",\"output\":\"value\"},\"to\":{\"node\":\"k2rz\",\"input\":\"a\"}},{\"id\":\"k2split.z>k2rz.b\",\"from\":{\"node\":\"k2split\",\"output\":\"z\"},\"to\":{\"node\":\"k2rz\",\"input\":\"b\"}},{\"id\":\"k2split.x>k2prod.a\",\"from\":{\"node\":\"k2split\",\"output\":\"x\"},\"to\":{\"node\":\"k2prod\",\"input\":\"a\"}},{\"id\":\"k2rz.value>k2prod.b\",\"from\":{\"node\":\"k2rz\",\"output\":\"value\"},\"to\":{\"node\":\"k2prod\",\"input\":\"b\"}},{\"id\":\"k2prod.value>k2dy.a\",\"from\":{\"node\":\"k2prod\",\"output\":\"value\"},\"to\":{\"node\":\"k2dy\",\"input\":\"a\"}},{\"id\":\"k2split.y>k2dy.b\",\"from\":{\"node\":\"k2split\",\"output\":\"y\"},\"to\":{\"node\":\"k2dy\",\"input\":\"b\"}},{\"id\":\"k2split.x>k2xy.a\",\"from\":{\"node\":\"k2split\",\"output\":\"x\"},\"to\":{\"node\":\"k2xy\",\"input\":\"a\"}},{\"id\":\"k2split.y>k2xy.b\",\"from\":{\"node\":\"k2split\",\"output\":\"y\"},\"to\":{\"node\":\"k2xy\",\"input\":\"b\"}},{\"id\":\"k2b.value>k2bz.a\",\"from\":{\"node\":\"k2b\",\"output\":\"value\"},\"to\":{\"node\":\"k2bz\",\"input\":\"a\"}},{\"id\":\"k2split.z>k2bz.b\",\"from\":{\"node\":\"k2split\",\"output\":\"z\"},\"to\":{\"node\":\"k2bz\",\"input\":\"b\"}},{\"id\":\"k2xy.value>k2dz.a\",\"from\":{\"node\":\"k2xy\",\"output\":\"value\"},\"to\":{\"node\":\"k2dz\",\"input\":\"a\"}},{\"id\":\"k2bz.value>k2dz.b\",\"from\":{\"node\":\"k2bz\",\"output\":\"value\"},\"to\":{\"node\":\"k2dz\",\"input\":\"b\"}},{\"id\":\"k2dx.value>k2d.x\",\"from\":{\"node\":\"k2dx\",\"output\":\"value\"},\"to\":{\"node\":\"k2d\",\"input\":\"x\"}},{\"id\":\"k2dy.value>k2d.y\",\"from\":{\"node\":\"k2dy\",\"output\":\"value\"},\"to\":{\"node\":\"k2d\",\"input\":\"y\"}},{\"id\":\"k2dz.value>k2d.z\",\"from\":{\"node\":\"k2dz\",\"output\":\"value\"},\"to\":{\"node\":\"k2d\",\"input\":\"z\"}},{\"id\":\"k2d.value>k2inc.value\",\"from\":{\"node\":\"k2d\",\"output\":\"value\"},\"to\":{\"node\":\"k2inc\",\"input\":\"value\"}},{\"id\":\"k2base.value>k2next.a\",\"from\":{\"node\":\"k2base\",\"output\":\"value\"},\"to\":{\"node\":\"k2next\",\"input\":\"a\"}},{\"id\":\"k2inc.value>k2next.b\",\"from\":{\"node\":\"k2inc\",\"output\":\"value\"},\"to\":{\"node\":\"k2next\",\"input\":\"b\"}},{\"id\":\"k2next.value>k2store.value\",\"from\":{\"node\":\"k2next\",\"output\":\"value\"},\"to\":{\"node\":\"k2store\",\"input\":\"value\"}},{\"id\":\"k1store.then>k2store.exec\",\"from\":{\"node\":\"k1store\",\"output\":\"then\"},\"to\":{\"node\":\"k2store\",\"input\":\"exec\"}},{\"id\":\"k2store.value>scale.value\",\"from\":{\"node\":\"k2store\",\"output\":\"value\"},\"to\":{\"node\":\"scale\",\"input\":\"value\"}},{\"id\":\"scale.value>head.value\",\"from\":{\"node\":\"scale\",\"output\":\"value\"},\"to\":{\"node\":\"head\",\"input\":\"value\"}},{\"id\":\"k2store.then>head.exec\",\"from\":{\"node\":\"k2store\",\"output\":\"then\"},\"to\":{\"node\":\"head\",\"input\":\"exec\"}},{\"id\":\"ix.value>nextix.a\",\"from\":{\"node\":\"ix\",\"output\":\"value\"},\"to\":{\"node\":\"nextix\",\"input\":\"a\"}},{\"id\":\"nextix.value>wrap.a\",\"from\":{\"node\":\"nextix\",\"output\":\"value\"},\"to\":{\"node\":\"wrap\",\"input\":\"a\"}},{\"id\":\"max.value>wrap.b\",\"from\":{\"node\":\"max\",\"output\":\"value\"},\"to\":{\"node\":\"wrap\",\"input\":\"b\"}},{\"id\":\"wrap.value>advance.value\",\"from\":{\"node\":\"wrap\",\"output\":\"value\"},\"to\":{\"node\":\"advance\",\"input\":\"value\"}},{\"id\":\"head.then>advance.exec\",\"from\":{\"node\":\"head\",\"output\":\"then\"},\"to\":{\"node\":\"advance\",\"input\":\"exec\"}},{\"id\":\"pool.value>len.array\",\"from\":{\"node\":\"pool\",\"output\":\"value\"},\"to\":{\"node\":\"len\",\"input\":\"array\"}},{\"id\":\"len.value>room.a\",\"from\":{\"node\":\"len\",\"output\":\"value\"},\"to\":{\"node\":\"room\",\"input\":\"a\"}},{\"id\":\"max.value>room.b\",\"from\":{\"node\":\"max\",\"output\":\"value\"},\"to\":{\"node\":\"room\",\"input\":\"b\"}},{\"id\":\"advance.then>branch.exec\",\"from\":{\"node\":\"advance\",\"output\":\"then\"},\"to\":{\"node\":\"branch\",\"input\":\"exec\"}},{\"id\":\"room.value>branch.condition\",\"from\":{\"node\":\"room\",\"output\":\"value\"},\"to\":{\"node\":\"branch\",\"input\":\"condition\"}},{\"id\":\"branch.true>make.exec\",\"from\":{\"node\":\"branch\",\"output\":\"true\"},\"to\":{\"node\":\"make\",\"input\":\"exec\"}},{\"id\":\"scale.value>make.position\",\"from\":{\"node\":\"scale\",\"output\":\"value\"},\"to\":{\"node\":\"make\",\"input\":\"position\"}},{\"id\":\"make.then>push.exec\",\"from\":{\"node\":\"make\",\"output\":\"then\"},\"to\":{\"node\":\"push\",\"input\":\"exec\"}},{\"id\":\"make.object>push.item\",\"from\":{\"node\":\"make\",\"output\":\"object\"},\"to\":{\"node\":\"push\",\"input\":\"item\"}},{\"id\":\"store.value>push.array\",\"from\":{\"node\":\"store\",\"output\":\"value\"},\"to\":{\"node\":\"push\",\"input\":\"array\"}},{\"id\":\"read.value>at.array\",\"from\":{\"node\":\"read\",\"output\":\"value\"},\"to\":{\"node\":\"at\",\"input\":\"array\"}},{\"id\":\"idx.value>at.index\",\"from\":{\"node\":\"idx\",\"output\":\"value\"},\"to\":{\"node\":\"at\",\"input\":\"index\"}},{\"id\":\"branch.false>reuse.exec\",\"from\":{\"node\":\"branch\",\"output\":\"false\"},\"to\":{\"node\":\"reuse\",\"input\":\"exec\"}},{\"id\":\"at.value>reuse.target\",\"from\":{\"node\":\"at\",\"output\":\"value\"},\"to\":{\"node\":\"reuse\",\"input\":\"target\"}},{\"id\":\"scale.value>reuse.value\",\"from\":{\"node\":\"scale\",\"output\":\"value\"},\"to\":{\"node\":\"reuse\",\"input\":\"value\"}}]}}}]},{\"id\":\"assets/scripts/LorenzB.itscript\",\"label\":\"LorenzB\",\"enabled\":true,\"parentId\":null,\"components\":[{\"type\":\"logic-script\",\"state\":{\"variables\":[{\"id\":\"sigma\",\"name\":\"Sigma\",\"type\":\"number\",\"value\":10},{\"id\":\"rho\",\"name\":\"Rho\",\"type\":\"number\",\"value\":28},{\"id\":\"beta\",\"name\":\"Beta\",\"type\":\"number\",\"value\":2.6666666666666665},{\"id\":\"speed\",\"name\":\"Time scale\",\"type\":\"number\",\"value\":1.5},{\"id\":\"limit\",\"name\":\"Trail length\",\"type\":\"number\",\"value\":600},{\"id\":\"state\",\"name\":\"Point\",\"type\":\"vector\",\"value\":[1.01,1,1]},{\"id\":\"mid\",\"name\":\"Midpoint\",\"type\":\"vector\",\"value\":[0,0,0]},{\"id\":\"carry\",\"name\":\"Fraction\",\"type\":\"number\",\"value\":1e-7},{\"id\":\"steps\",\"name\":\"Steps\",\"type\":\"number\",\"value\":0},{\"id\":\"cursor\",\"name\":\"Cursor\",\"type\":\"number\",\"value\":-1},{\"id\":\"trail\",\"name\":\"Trail\",\"type\":\"array:object\",\"value\":[]}],\"graph\":{\"version\":1,\"nodes\":[{\"id\":\"note-clock\",\"type\":\"comment\",\"x\":-36,\"y\":-70.3,\"params\":{\"text\":\"01   /   Время · 200 шагов на модельную секунду\",\"width\":2430,\"height\":820}},{\"id\":\"tick\",\"type\":\"onTick\",\"x\":0,\"y\":0},{\"id\":\"rate\",\"type\":\"getVariable\",\"x\":0,\"y\":190,\"params\":{\"variable\":\"speed\"}},{\"id\":\"dt\",\"type\":\"multiply\",\"x\":300,\"y\":190},{\"id\":\"count\",\"type\":\"multiply\",\"x\":600,\"y\":190,\"params\":{\"in.b\":200}},{\"id\":\"frac\",\"type\":\"getVariable\",\"x\":600,\"y\":380,\"params\":{\"variable\":\"carry\"}},{\"id\":\"sum\",\"type\":\"add\",\"x\":900,\"y\":190},{\"id\":\"cap\",\"type\":\"min\",\"x\":1200,\"y\":190,\"params\":{\"in.b\":20}},{\"id\":\"whole\",\"type\":\"floor\",\"x\":1500,\"y\":190},{\"id\":\"saveN\",\"type\":\"setVariable\",\"x\":1500,\"y\":0,\"params\":{\"variable\":\"steps\"}},{\"id\":\"left\",\"type\":\"subtract\",\"x\":1800,\"y\":190},{\"id\":\"saveF\",\"type\":\"setVariable\",\"x\":1800,\"y\":0,\"params\":{\"variable\":\"carry\"}},{\"id\":\"loop\",\"type\":\"forLoop\",\"x\":2100,\"y\":0,\"params\":{\"in.first\":1}},{\"id\":\"note-k1\",\"type\":\"comment\",\"x\":2664.0000000000005,\"y\":-70.3,\"params\":{\"text\":\"02   /   Полушаг · оценка в середине интервала\",\"width\":2430,\"height\":1200}},{\"id\":\"k1input\",\"type\":\"getVariable\",\"x\":2700,\"y\":380,\"params\":{\"variable\":\"state\"}},{\"id\":\"k1split\",\"type\":\"breakVector\",\"x\":3000,\"y\":380},{\"id\":\"k1s\",\"type\":\"getVariable\",\"x\":3300,\"y\":190,\"params\":{\"variable\":\"sigma\"}},{\"id\":\"k1r\",\"type\":\"getVariable\",\"x\":3000,\"y\":570,\"params\":{\"variable\":\"rho\"}},{\"id\":\"k1b\",\"type\":\"getVariable\",\"x\":3000,\"y\":950,\"params\":{\"variable\":\"beta\"}},{\"id\":\"k1yx\",\"type\":\"subtract\",\"x\":3300,\"y\":380},{\"id\":\"k1dx\",\"type\":\"multiply\",\"x\":3600,\"y\":190},{\"id\":\"k1rz\",\"type\":\"subtract\",\"x\":3300,\"y\":570},{\"id\":\"k1prod\",\"type\":\"multiply\",\"x\":3600,\"y\":570},{\"id\":\"k1dy\",\"type\":\"subtract\",\"x\":3900,\"y\":570},{\"id\":\"k1xy\",\"type\":\"multiply\",\"x\":3300,\"y\":760},{\"id\":\"k1bz\",\"type\":\"multiply\",\"x\":3300,\"y\":950},{\"id\":\"k1dz\",\"type\":\"subtract\",\"x\":3600,\"y\":760},{\"id\":\"k1d\",\"type\":\"makeVector\",\"x\":1500,\"y\":380},{\"id\":\"k1inc\",\"type\":\"scaleVector\",\"x\":1800,\"y\":380,\"params\":{\"in.scale\":0.0025}},{\"id\":\"k1base\",\"type\":\"getVariable\",\"x\":1800,\"y\":190,\"params\":{\"variable\":\"state\"}},{\"id\":\"k1next\",\"type\":\"addVector\",\"x\":2100,\"y\":380},{\"id\":\"k1store\",\"type\":\"setVariable\",\"x\":2100,\"y\":0,\"params\":{\"variable\":\"mid\"}},{\"id\":\"note-k2\",\"type\":\"comment\",\"x\":5364,\"y\":-70.3,\"params\":{\"text\":\"03   /   Метод средней точки · шаг 0,005\",\"width\":2430,\"height\":1200}},{\"id\":\"k2input\",\"type\":\"getVariable\",\"x\":5400,\"y\":380,\"params\":{\"variable\":\"mid\"}},{\"id\":\"k2split\",\"type\":\"breakVector\",\"x\":5700,\"y\":380},{\"id\":\"k2s\",\"type\":\"getVariable\",\"x\":6000,\"y\":190,\"params\":{\"variable\":\"sigma\"}},{\"id\":\"k2r\",\"type\":\"getVariable\",\"x\":5700,\"y\":570,\"params\":{\"variable\":\"rho\"}},{\"id\":\"k2b\",\"type\":\"getVariable\",\"x\":5700,\"y\":950,\"params\":{\"variable\":\"beta\"}},{\"id\":\"k2yx\",\"type\":\"subtract\",\"x\":6000,\"y\":380},{\"id\":\"k2dx\",\"type\":\"multiply\",\"x\":6300,\"y\":190},{\"id\":\"k2rz\",\"type\":\"subtract\",\"x\":6000,\"y\":570},{\"id\":\"k2prod\",\"type\":\"multiply\",\"x\":6300,\"y\":570},{\"id\":\"k2dy\",\"type\":\"subtract\",\"x\":6600,\"y\":570},{\"id\":\"k2xy\",\"type\":\"multiply\",\"x\":6000,\"y\":760},{\"id\":\"k2bz\",\"type\":\"multiply\",\"x\":6000,\"y\":950},{\"id\":\"k2dz\",\"type\":\"subtract\",\"x\":6300,\"y\":760},{\"id\":\"k2d\",\"type\":\"makeVector\",\"x\":1500,\"y\":380},{\"id\":\"k2inc\",\"type\":\"scaleVector\",\"x\":1800,\"y\":380,\"params\":{\"in.scale\":0.005}},{\"id\":\"k2base\",\"type\":\"getVariable\",\"x\":1800,\"y\":190,\"params\":{\"variable\":\"state\"}},{\"id\":\"k2next\",\"type\":\"addVector\",\"x\":2100,\"y\":380},{\"id\":\"k2store\",\"type\":\"setVariable\",\"x\":2100,\"y\":0,\"params\":{\"variable\":\"state\"}},{\"id\":\"note-draw\",\"type\":\"comment\",\"x\":8064,\"y\":-70.3,\"params\":{\"text\":\"04   /   Траектория · повторное использование маркеров\",\"width\":2430,\"height\":1200}},{\"id\":\"scale\",\"type\":\"scaleVector\",\"x\":8100,\"y\":190,\"params\":{\"in.scale\":12}},{\"id\":\"head\",\"type\":\"setPosition\",\"x\":8400,\"y\":0},{\"id\":\"ix\",\"type\":\"getVariable\",\"x\":8100,\"y\":570,\"params\":{\"variable\":\"cursor\"}},{\"id\":\"nextix\",\"type\":\"add\",\"x\":8400,\"y\":570,\"params\":{\"in.b\":1}},{\"id\":\"max\",\"type\":\"getVariable\",\"x\":8400,\"y\":760,\"params\":{\"variable\":\"limit\"}},{\"id\":\"wrap\",\"type\":\"modulo\",\"x\":8700,\"y\":570},{\"id\":\"advance\",\"type\":\"setVariable\",\"x\":8700,\"y\":0,\"params\":{\"variable\":\"cursor\"}},{\"id\":\"pool\",\"type\":\"getVariable\",\"x\":8400,\"y\":380,\"params\":{\"variable\":\"trail\"}},{\"id\":\"len\",\"type\":\"arrayLength\",\"x\":8700,\"y\":380},{\"id\":\"room\",\"type\":\"less\",\"x\":9000,\"y\":380},{\"id\":\"branch\",\"type\":\"branch\",\"x\":9000,\"y\":0},{\"id\":\"make\",\"type\":\"spawnObject\",\"x\":9300,\"y\":0,\"params\":{\"asset\":\"dot-B\"}},{\"id\":\"store\",\"type\":\"getVariable\",\"x\":9300,\"y\":190,\"params\":{\"variable\":\"trail\"}},{\"id\":\"push\",\"type\":\"arrayAdd\",\"x\":9600,\"y\":0},{\"id\":\"read\",\"type\":\"getVariable\",\"x\":9300,\"y\":570,\"params\":{\"variable\":\"trail\"}},{\"id\":\"idx\",\"type\":\"getVariable\",\"x\":9300,\"y\":760,\"params\":{\"variable\":\"cursor\"}},{\"id\":\"at\",\"type\":\"arrayGet\",\"x\":9600,\"y\":570},{\"id\":\"reuse\",\"type\":\"setPosition\",\"x\":9900,\"y\":380}],\"links\":[{\"id\":\"tick.delta>dt.a\",\"from\":{\"node\":\"tick\",\"output\":\"delta\"},\"to\":{\"node\":\"dt\",\"input\":\"a\"}},{\"id\":\"rate.value>dt.b\",\"from\":{\"node\":\"rate\",\"output\":\"value\"},\"to\":{\"node\":\"dt\",\"input\":\"b\"}},{\"id\":\"dt.value>count.a\",\"from\":{\"node\":\"dt\",\"output\":\"value\"},\"to\":{\"node\":\"count\",\"input\":\"a\"}},{\"id\":\"count.value>sum.a\",\"from\":{\"node\":\"count\",\"output\":\"value\"},\"to\":{\"node\":\"sum\",\"input\":\"a\"}},{\"id\":\"frac.value>sum.b\",\"from\":{\"node\":\"frac\",\"output\":\"value\"},\"to\":{\"node\":\"sum\",\"input\":\"b\"}},{\"id\":\"sum.value>cap.a\",\"from\":{\"node\":\"sum\",\"output\":\"value\"},\"to\":{\"node\":\"cap\",\"input\":\"a\"}},{\"id\":\"cap.value>whole.a\",\"from\":{\"node\":\"cap\",\"output\":\"value\"},\"to\":{\"node\":\"whole\",\"input\":\"a\"}},{\"id\":\"whole.value>saveN.value\",\"from\":{\"node\":\"whole\",\"output\":\"value\"},\"to\":{\"node\":\"saveN\",\"input\":\"value\"}},{\"id\":\"cap.value>left.a\",\"from\":{\"node\":\"cap\",\"output\":\"value\"},\"to\":{\"node\":\"left\",\"input\":\"a\"}},{\"id\":\"saveN.value>left.b\",\"from\":{\"node\":\"saveN\",\"output\":\"value\"},\"to\":{\"node\":\"left\",\"input\":\"b\"}},{\"id\":\"left.value>saveF.value\",\"from\":{\"node\":\"left\",\"output\":\"value\"},\"to\":{\"node\":\"saveF\",\"input\":\"value\"}},{\"id\":\"saveN.value>loop.last\",\"from\":{\"node\":\"saveN\",\"output\":\"value\"},\"to\":{\"node\":\"loop\",\"input\":\"last\"}},{\"id\":\"tick.then>saveN.exec\",\"from\":{\"node\":\"tick\",\"output\":\"then\"},\"to\":{\"node\":\"saveN\",\"input\":\"exec\"}},{\"id\":\"saveN.then>saveF.exec\",\"from\":{\"node\":\"saveN\",\"output\":\"then\"},\"to\":{\"node\":\"saveF\",\"input\":\"exec\"}},{\"id\":\"saveF.then>loop.exec\",\"from\":{\"node\":\"saveF\",\"output\":\"then\"},\"to\":{\"node\":\"loop\",\"input\":\"exec\"}},{\"id\":\"k1input.value>k1split.value\",\"from\":{\"node\":\"k1input\",\"output\":\"value\"},\"to\":{\"node\":\"k1split\",\"input\":\"value\"}},{\"id\":\"k1split.y>k1yx.a\",\"from\":{\"node\":\"k1split\",\"output\":\"y\"},\"to\":{\"node\":\"k1yx\",\"input\":\"a\"}},{\"id\":\"k1split.x>k1yx.b\",\"from\":{\"node\":\"k1split\",\"output\":\"x\"},\"to\":{\"node\":\"k1yx\",\"input\":\"b\"}},{\"id\":\"k1s.value>k1dx.a\",\"from\":{\"node\":\"k1s\",\"output\":\"value\"},\"to\":{\"node\":\"k1dx\",\"input\":\"a\"}},{\"id\":\"k1yx.value>k1dx.b\",\"from\":{\"node\":\"k1yx\",\"output\":\"value\"},\"to\":{\"node\":\"k1dx\",\"input\":\"b\"}},{\"id\":\"k1r.value>k1rz.a\",\"from\":{\"node\":\"k1r\",\"output\":\"value\"},\"to\":{\"node\":\"k1rz\",\"input\":\"a\"}},{\"id\":\"k1split.z>k1rz.b\",\"from\":{\"node\":\"k1split\",\"output\":\"z\"},\"to\":{\"node\":\"k1rz\",\"input\":\"b\"}},{\"id\":\"k1split.x>k1prod.a\",\"from\":{\"node\":\"k1split\",\"output\":\"x\"},\"to\":{\"node\":\"k1prod\",\"input\":\"a\"}},{\"id\":\"k1rz.value>k1prod.b\",\"from\":{\"node\":\"k1rz\",\"output\":\"value\"},\"to\":{\"node\":\"k1prod\",\"input\":\"b\"}},{\"id\":\"k1prod.value>k1dy.a\",\"from\":{\"node\":\"k1prod\",\"output\":\"value\"},\"to\":{\"node\":\"k1dy\",\"input\":\"a\"}},{\"id\":\"k1split.y>k1dy.b\",\"from\":{\"node\":\"k1split\",\"output\":\"y\"},\"to\":{\"node\":\"k1dy\",\"input\":\"b\"}},{\"id\":\"k1split.x>k1xy.a\",\"from\":{\"node\":\"k1split\",\"output\":\"x\"},\"to\":{\"node\":\"k1xy\",\"input\":\"a\"}},{\"id\":\"k1split.y>k1xy.b\",\"from\":{\"node\":\"k1split\",\"output\":\"y\"},\"to\":{\"node\":\"k1xy\",\"input\":\"b\"}},{\"id\":\"k1b.value>k1bz.a\",\"from\":{\"node\":\"k1b\",\"output\":\"value\"},\"to\":{\"node\":\"k1bz\",\"input\":\"a\"}},{\"id\":\"k1split.z>k1bz.b\",\"from\":{\"node\":\"k1split\",\"output\":\"z\"},\"to\":{\"node\":\"k1bz\",\"input\":\"b\"}},{\"id\":\"k1xy.value>k1dz.a\",\"from\":{\"node\":\"k1xy\",\"output\":\"value\"},\"to\":{\"node\":\"k1dz\",\"input\":\"a\"}},{\"id\":\"k1bz.value>k1dz.b\",\"from\":{\"node\":\"k1bz\",\"output\":\"value\"},\"to\":{\"node\":\"k1dz\",\"input\":\"b\"}},{\"id\":\"k1dx.value>k1d.x\",\"from\":{\"node\":\"k1dx\",\"output\":\"value\"},\"to\":{\"node\":\"k1d\",\"input\":\"x\"}},{\"id\":\"k1dy.value>k1d.y\",\"from\":{\"node\":\"k1dy\",\"output\":\"value\"},\"to\":{\"node\":\"k1d\",\"input\":\"y\"}},{\"id\":\"k1dz.value>k1d.z\",\"from\":{\"node\":\"k1dz\",\"output\":\"value\"},\"to\":{\"node\":\"k1d\",\"input\":\"z\"}},{\"id\":\"k1d.value>k1inc.value\",\"from\":{\"node\":\"k1d\",\"output\":\"value\"},\"to\":{\"node\":\"k1inc\",\"input\":\"value\"}},{\"id\":\"k1base.value>k1next.a\",\"from\":{\"node\":\"k1base\",\"output\":\"value\"},\"to\":{\"node\":\"k1next\",\"input\":\"a\"}},{\"id\":\"k1inc.value>k1next.b\",\"from\":{\"node\":\"k1inc\",\"output\":\"value\"},\"to\":{\"node\":\"k1next\",\"input\":\"b\"}},{\"id\":\"k1next.value>k1store.value\",\"from\":{\"node\":\"k1next\",\"output\":\"value\"},\"to\":{\"node\":\"k1store\",\"input\":\"value\"}},{\"id\":\"loop.body>k1store.exec\",\"from\":{\"node\":\"loop\",\"output\":\"body\"},\"to\":{\"node\":\"k1store\",\"input\":\"exec\"}},{\"id\":\"k2input.value>k2split.value\",\"from\":{\"node\":\"k2input\",\"output\":\"value\"},\"to\":{\"node\":\"k2split\",\"input\":\"value\"}},{\"id\":\"k2split.y>k2yx.a\",\"from\":{\"node\":\"k2split\",\"output\":\"y\"},\"to\":{\"node\":\"k2yx\",\"input\":\"a\"}},{\"id\":\"k2split.x>k2yx.b\",\"from\":{\"node\":\"k2split\",\"output\":\"x\"},\"to\":{\"node\":\"k2yx\",\"input\":\"b\"}},{\"id\":\"k2s.value>k2dx.a\",\"from\":{\"node\":\"k2s\",\"output\":\"value\"},\"to\":{\"node\":\"k2dx\",\"input\":\"a\"}},{\"id\":\"k2yx.value>k2dx.b\",\"from\":{\"node\":\"k2yx\",\"output\":\"value\"},\"to\":{\"node\":\"k2dx\",\"input\":\"b\"}},{\"id\":\"k2r.value>k2rz.a\",\"from\":{\"node\":\"k2r\",\"output\":\"value\"},\"to\":{\"node\":\"k2rz\",\"input\":\"a\"}},{\"id\":\"k2split.z>k2rz.b\",\"from\":{\"node\":\"k2split\",\"output\":\"z\"},\"to\":{\"node\":\"k2rz\",\"input\":\"b\"}},{\"id\":\"k2split.x>k2prod.a\",\"from\":{\"node\":\"k2split\",\"output\":\"x\"},\"to\":{\"node\":\"k2prod\",\"input\":\"a\"}},{\"id\":\"k2rz.value>k2prod.b\",\"from\":{\"node\":\"k2rz\",\"output\":\"value\"},\"to\":{\"node\":\"k2prod\",\"input\":\"b\"}},{\"id\":\"k2prod.value>k2dy.a\",\"from\":{\"node\":\"k2prod\",\"output\":\"value\"},\"to\":{\"node\":\"k2dy\",\"input\":\"a\"}},{\"id\":\"k2split.y>k2dy.b\",\"from\":{\"node\":\"k2split\",\"output\":\"y\"},\"to\":{\"node\":\"k2dy\",\"input\":\"b\"}},{\"id\":\"k2split.x>k2xy.a\",\"from\":{\"node\":\"k2split\",\"output\":\"x\"},\"to\":{\"node\":\"k2xy\",\"input\":\"a\"}},{\"id\":\"k2split.y>k2xy.b\",\"from\":{\"node\":\"k2split\",\"output\":\"y\"},\"to\":{\"node\":\"k2xy\",\"input\":\"b\"}},{\"id\":\"k2b.value>k2bz.a\",\"from\":{\"node\":\"k2b\",\"output\":\"value\"},\"to\":{\"node\":\"k2bz\",\"input\":\"a\"}},{\"id\":\"k2split.z>k2bz.b\",\"from\":{\"node\":\"k2split\",\"output\":\"z\"},\"to\":{\"node\":\"k2bz\",\"input\":\"b\"}},{\"id\":\"k2xy.value>k2dz.a\",\"from\":{\"node\":\"k2xy\",\"output\":\"value\"},\"to\":{\"node\":\"k2dz\",\"input\":\"a\"}},{\"id\":\"k2bz.value>k2dz.b\",\"from\":{\"node\":\"k2bz\",\"output\":\"value\"},\"to\":{\"node\":\"k2dz\",\"input\":\"b\"}},{\"id\":\"k2dx.value>k2d.x\",\"from\":{\"node\":\"k2dx\",\"output\":\"value\"},\"to\":{\"node\":\"k2d\",\"input\":\"x\"}},{\"id\":\"k2dy.value>k2d.y\",\"from\":{\"node\":\"k2dy\",\"output\":\"value\"},\"to\":{\"node\":\"k2d\",\"input\":\"y\"}},{\"id\":\"k2dz.value>k2d.z\",\"from\":{\"node\":\"k2dz\",\"output\":\"value\"},\"to\":{\"node\":\"k2d\",\"input\":\"z\"}},{\"id\":\"k2d.value>k2inc.value\",\"from\":{\"node\":\"k2d\",\"output\":\"value\"},\"to\":{\"node\":\"k2inc\",\"input\":\"value\"}},{\"id\":\"k2base.value>k2next.a\",\"from\":{\"node\":\"k2base\",\"output\":\"value\"},\"to\":{\"node\":\"k2next\",\"input\":\"a\"}},{\"id\":\"k2inc.value>k2next.b\",\"from\":{\"node\":\"k2inc\",\"output\":\"value\"},\"to\":{\"node\":\"k2next\",\"input\":\"b\"}},{\"id\":\"k2next.value>k2store.value\",\"from\":{\"node\":\"k2next\",\"output\":\"value\"},\"to\":{\"node\":\"k2store\",\"input\":\"value\"}},{\"id\":\"k1store.then>k2store.exec\",\"from\":{\"node\":\"k1store\",\"output\":\"then\"},\"to\":{\"node\":\"k2store\",\"input\":\"exec\"}},{\"id\":\"k2store.value>scale.value\",\"from\":{\"node\":\"k2store\",\"output\":\"value\"},\"to\":{\"node\":\"scale\",\"input\":\"value\"}},{\"id\":\"scale.value>head.value\",\"from\":{\"node\":\"scale\",\"output\":\"value\"},\"to\":{\"node\":\"head\",\"input\":\"value\"}},{\"id\":\"k2store.then>head.exec\",\"from\":{\"node\":\"k2store\",\"output\":\"then\"},\"to\":{\"node\":\"head\",\"input\":\"exec\"}},{\"id\":\"ix.value>nextix.a\",\"from\":{\"node\":\"ix\",\"output\":\"value\"},\"to\":{\"node\":\"nextix\",\"input\":\"a\"}},{\"id\":\"nextix.value>wrap.a\",\"from\":{\"node\":\"nextix\",\"output\":\"value\"},\"to\":{\"node\":\"wrap\",\"input\":\"a\"}},{\"id\":\"max.value>wrap.b\",\"from\":{\"node\":\"max\",\"output\":\"value\"},\"to\":{\"node\":\"wrap\",\"input\":\"b\"}},{\"id\":\"wrap.value>advance.value\",\"from\":{\"node\":\"wrap\",\"output\":\"value\"},\"to\":{\"node\":\"advance\",\"input\":\"value\"}},{\"id\":\"head.then>advance.exec\",\"from\":{\"node\":\"head\",\"output\":\"then\"},\"to\":{\"node\":\"advance\",\"input\":\"exec\"}},{\"id\":\"pool.value>len.array\",\"from\":{\"node\":\"pool\",\"output\":\"value\"},\"to\":{\"node\":\"len\",\"input\":\"array\"}},{\"id\":\"len.value>room.a\",\"from\":{\"node\":\"len\",\"output\":\"value\"},\"to\":{\"node\":\"room\",\"input\":\"a\"}},{\"id\":\"max.value>room.b\",\"from\":{\"node\":\"max\",\"output\":\"value\"},\"to\":{\"node\":\"room\",\"input\":\"b\"}},{\"id\":\"advance.then>branch.exec\",\"from\":{\"node\":\"advance\",\"output\":\"then\"},\"to\":{\"node\":\"branch\",\"input\":\"exec\"}},{\"id\":\"room.value>branch.condition\",\"from\":{\"node\":\"room\",\"output\":\"value\"},\"to\":{\"node\":\"branch\",\"input\":\"condition\"}},{\"id\":\"branch.true>make.exec\",\"from\":{\"node\":\"branch\",\"output\":\"true\"},\"to\":{\"node\":\"make\",\"input\":\"exec\"}},{\"id\":\"scale.value>make.position\",\"from\":{\"node\":\"scale\",\"output\":\"value\"},\"to\":{\"node\":\"make\",\"input\":\"position\"}},{\"id\":\"make.then>push.exec\",\"from\":{\"node\":\"make\",\"output\":\"then\"},\"to\":{\"node\":\"push\",\"input\":\"exec\"}},{\"id\":\"make.object>push.item\",\"from\":{\"node\":\"make\",\"output\":\"object\"},\"to\":{\"node\":\"push\",\"input\":\"item\"}},{\"id\":\"store.value>push.array\",\"from\":{\"node\":\"store\",\"output\":\"value\"},\"to\":{\"node\":\"push\",\"input\":\"array\"}},{\"id\":\"read.value>at.array\",\"from\":{\"node\":\"read\",\"output\":\"value\"},\"to\":{\"node\":\"at\",\"input\":\"array\"}},{\"id\":\"idx.value>at.index\",\"from\":{\"node\":\"idx\",\"output\":\"value\"},\"to\":{\"node\":\"at\",\"input\":\"index\"}},{\"id\":\"branch.false>reuse.exec\",\"from\":{\"node\":\"branch\",\"output\":\"false\"},\"to\":{\"node\":\"reuse\",\"input\":\"exec\"}},{\"id\":\"at.value>reuse.target\",\"from\":{\"node\":\"at\",\"output\":\"value\"},\"to\":{\"node\":\"reuse\",\"input\":\"target\"}},{\"id\":\"scale.value>reuse.value\",\"from\":{\"node\":\"scale\",\"output\":\"value\"},\"to\":{\"node\":\"reuse\",\"input\":\"value\"}}]}}}]}],\"objectLibrary\":[{\"id\":\"dot-A\",\"title\":\"dot-A\",\"fragment\":{\"objects\":[{\"id\":\"obj-61\",\"label\":\"Бирюза\",\"enabled\":true,\"usage\":\"runtime\",\"parentId\":\"world-category-objects\",\"components\":[{\"type\":\"transform\",\"state\":{\"position\":[0,0,0],\"rotation\":[0,0,0],\"rotationQuat\":[0,0,0,1],\"pivotOffset\":[0,0,0],\"scale\":[5.8,5.8,5.8]}},{\"type\":\"mesh-renderer\",\"state\":{\"meshId\":\"sphere\",\"color\":[0.005,0.74,0.96,1]}}]}],\"rootIds\":[\"obj-61\"],\"roots\":[{\"fallbackCategoryKey\":\"objects\",\"sourceIndex\":0,\"sourceParentId\":\"world-category-objects\",\"sourceRootId\":\"obj-61\"}]}},{\"id\":\"dot-B\",\"title\":\"dot-B\",\"fragment\":{\"objects\":[{\"id\":\"obj-62\",\"label\":\"Янтарь\",\"enabled\":true,\"usage\":\"runtime\",\"parentId\":\"world-category-objects\",\"components\":[{\"type\":\"transform\",\"state\":{\"position\":[0,0,0],\"rotation\":[0,0,0],\"rotationQuat\":[0,0,0,1],\"pivotOffset\":[0,0,0],\"scale\":[4.7,4.7,4.7]}},{\"type\":\"mesh-renderer\",\"state\":{\"meshId\":\"sphere\",\"color\":[1,0.27,0.035,1]}}]}],\"rootIds\":[\"obj-62\"],\"roots\":[{\"fallbackCategoryKey\":\"objects\",\"sourceIndex\":0,\"sourceParentId\":\"world-category-objects\",\"sourceRootId\":\"obj-62\"}]}}],\"objects\":[{\"id\":\"obj-40\",\"parentId\":null,\"enabled\":true,\"usage\":\"runtime\",\"componentCount\":1},{\"id\":\"obj-41\",\"parentId\":null,\"enabled\":true,\"usage\":\"runtime\",\"componentCount\":3},{\"id\":\"obj-42\",\"parentId\":null,\"enabled\":true,\"usage\":\"runtime\",\"componentCount\":3}]}",
+  "createdAt": "2026-12-30T00:00:00.000Z",
+  "scene": {
+    "objects": [
+      {
+        "id": "obj-40",
+        "label": "Окружение",
+        "enabled": true,
+        "parentId": null,
+        "usage": "runtime",
+        "components": [
+          {
+            "type": "environment",
+            "state": {}
+          }
+        ]
+      },
+      {
+        "id": "obj-41",
+        "label": "A · Бирюза",
+        "enabled": true,
+        "parentId": null,
+        "usage": "runtime",
+        "components": [
+          {
+            "type": "transform",
+            "state": {
+              "position": [
+                12,
+                12,
+                12
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "rotationQuat": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "pivotOffset": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                10,
+                10,
+                10
+              ]
+            }
+          },
+          {
+            "type": "mesh-renderer",
+            "state": {
+              "meshId": "sphere",
+              "color": [
+                0.005,
+                0.74,
+                0.96,
+                1
+              ]
+            }
+          },
+          {
+            "type": "logic-graph",
+            "state": {
+              "script": "assets/scripts/LorenzA.itscript"
+            }
+          }
+        ]
+      },
+      {
+        "id": "obj-42",
+        "label": "B · Янтарь",
+        "enabled": true,
+        "parentId": null,
+        "usage": "runtime",
+        "components": [
+          {
+            "type": "transform",
+            "state": {
+              "position": [
+                12.120000000000001,
+                12,
+                12
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "rotationQuat": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "pivotOffset": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                7,
+                7,
+                7
+              ]
+            }
+          },
+          {
+            "type": "mesh-renderer",
+            "state": {
+              "meshId": "sphere",
+              "color": [
+                1,
+                0.27,
+                0.035,
+                1
+              ]
+            }
+          },
+          {
+            "type": "logic-graph",
+            "state": {
+              "script": "assets/scripts/LorenzB.itscript"
+            }
+          }
+        ]
+      }
+    ],
+    "rootOrder": [
+      "obj-40",
+      "obj-41",
+      "obj-42"
+    ],
+    "objectLibrary": [
+      {
+        "id": "dot-A",
+        "title": "dot-A",
+        "fragment": {
+          "objects": [
+            {
+              "id": "obj-61",
+              "label": "Бирюза",
+              "enabled": true,
+              "usage": "runtime",
+              "parentId": "world-category-objects",
+              "components": [
+                {
+                  "type": "transform",
+                  "state": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotationQuat": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "pivotOffset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      5.8,
+                      5.8,
+                      5.8
+                    ]
+                  }
+                },
+                {
+                  "type": "mesh-renderer",
+                  "state": {
+                    "meshId": "sphere",
+                    "color": [
+                      0.005,
+                      0.74,
+                      0.96,
+                      1
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "rootIds": [
+            "obj-61"
+          ],
+          "roots": [
+            {
+              "fallbackCategoryKey": "objects",
+              "sourceIndex": 0,
+              "sourceParentId": "world-category-objects",
+              "sourceRootId": "obj-61"
+            }
+          ]
+        }
+      },
+      {
+        "id": "dot-B",
+        "title": "dot-B",
+        "fragment": {
+          "objects": [
+            {
+              "id": "obj-62",
+              "label": "Янтарь",
+              "enabled": true,
+              "usage": "runtime",
+              "parentId": "world-category-objects",
+              "components": [
+                {
+                  "type": "transform",
+                  "state": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotationQuat": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "pivotOffset": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      4.7,
+                      4.7,
+                      4.7
+                    ]
+                  }
+                },
+                {
+                  "type": "mesh-renderer",
+                  "state": {
+                    "meshId": "sphere",
+                    "color": [
+                      1,
+                      0.27,
+                      0.035,
+                      1
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "rootIds": [
+            "obj-62"
+          ],
+          "roots": [
+            {
+              "fallbackCategoryKey": "objects",
+              "sourceIndex": 0,
+              "sourceParentId": "world-category-objects",
+              "sourceRootId": "obj-62"
+            }
+          ]
+        }
+      }
+    ],
+    "objectLibraryFolders": [],
+    "objectLibraryPlacements": {},
+    "materialAssets": [
+      {
+        "id": "assets/scripts/LorenzA.itscript",
+        "label": "LorenzA",
+        "enabled": true,
+        "parentId": null,
+        "components": [
+          {
+            "type": "logic-script",
+            "state": {
+              "variables": [
+                {
+                  "id": "sigma",
+                  "name": "Sigma",
+                  "type": "number",
+                  "value": 10
+                },
+                {
+                  "id": "rho",
+                  "name": "Rho",
+                  "type": "number",
+                  "value": 28
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta",
+                  "type": "number",
+                  "value": 2.6666666666666665
+                },
+                {
+                  "id": "speed",
+                  "name": "Time scale",
+                  "type": "number",
+                  "value": 1.5
+                },
+                {
+                  "id": "limit",
+                  "name": "Trail length",
+                  "type": "number",
+                  "value": 600
+                },
+                {
+                  "id": "state",
+                  "name": "Point",
+                  "type": "vector",
+                  "value": [
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "id": "mid",
+                  "name": "Midpoint",
+                  "type": "vector",
+                  "value": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "carry",
+                  "name": "Fraction",
+                  "type": "number",
+                  "value": 1e-7
+                },
+                {
+                  "id": "steps",
+                  "name": "Steps",
+                  "type": "number",
+                  "value": 0
+                },
+                {
+                  "id": "cursor",
+                  "name": "Cursor",
+                  "type": "number",
+                  "value": -1
+                },
+                {
+                  "id": "trail",
+                  "name": "Trail",
+                  "type": "array:object",
+                  "value": []
+                }
+              ],
+              "graph": {
+                "version": 1,
+                "nodes": [
+                  {
+                    "id": "note-clock",
+                    "type": "comment",
+                    "x": -36,
+                    "y": -70.3,
+                    "params": {
+                      "text": "01   /   Время · 200 шагов на модельную секунду",
+                      "width": 2430,
+                      "height": 820
+                    }
+                  },
+                  {
+                    "id": "tick",
+                    "type": "onTick",
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "id": "rate",
+                    "type": "getVariable",
+                    "x": 0,
+                    "y": 190,
+                    "params": {
+                      "variable": "speed"
+                    }
+                  },
+                  {
+                    "id": "dt",
+                    "type": "multiply",
+                    "x": 300,
+                    "y": 190
+                  },
+                  {
+                    "id": "count",
+                    "type": "multiply",
+                    "x": 600,
+                    "y": 190,
+                    "params": {
+                      "in.b": 200
+                    }
+                  },
+                  {
+                    "id": "frac",
+                    "type": "getVariable",
+                    "x": 600,
+                    "y": 380,
+                    "params": {
+                      "variable": "carry"
+                    }
+                  },
+                  {
+                    "id": "sum",
+                    "type": "add",
+                    "x": 900,
+                    "y": 190
+                  },
+                  {
+                    "id": "cap",
+                    "type": "min",
+                    "x": 1200,
+                    "y": 190,
+                    "params": {
+                      "in.b": 20
+                    }
+                  },
+                  {
+                    "id": "whole",
+                    "type": "floor",
+                    "x": 1500,
+                    "y": 190
+                  },
+                  {
+                    "id": "saveN",
+                    "type": "setVariable",
+                    "x": 1500,
+                    "y": 0,
+                    "params": {
+                      "variable": "steps"
+                    }
+                  },
+                  {
+                    "id": "left",
+                    "type": "subtract",
+                    "x": 1800,
+                    "y": 190
+                  },
+                  {
+                    "id": "saveF",
+                    "type": "setVariable",
+                    "x": 1800,
+                    "y": 0,
+                    "params": {
+                      "variable": "carry"
+                    }
+                  },
+                  {
+                    "id": "loop",
+                    "type": "forLoop",
+                    "x": 2100,
+                    "y": 0,
+                    "params": {
+                      "in.first": 1
+                    }
+                  },
+                  {
+                    "id": "note-k1",
+                    "type": "comment",
+                    "x": 2664.0000000000005,
+                    "y": -70.3,
+                    "params": {
+                      "text": "02   /   Полушаг · оценка в середине интервала",
+                      "width": 2430,
+                      "height": 1200
+                    }
+                  },
+                  {
+                    "id": "k1input",
+                    "type": "getVariable",
+                    "x": 2700,
+                    "y": 380,
+                    "params": {
+                      "variable": "state"
+                    }
+                  },
+                  {
+                    "id": "k1split",
+                    "type": "breakVector",
+                    "x": 3000,
+                    "y": 380
+                  },
+                  {
+                    "id": "k1s",
+                    "type": "getVariable",
+                    "x": 3300,
+                    "y": 190,
+                    "params": {
+                      "variable": "sigma"
+                    }
+                  },
+                  {
+                    "id": "k1r",
+                    "type": "getVariable",
+                    "x": 3000,
+                    "y": 570,
+                    "params": {
+                      "variable": "rho"
+                    }
+                  },
+                  {
+                    "id": "k1b",
+                    "type": "getVariable",
+                    "x": 3000,
+                    "y": 950,
+                    "params": {
+                      "variable": "beta"
+                    }
+                  },
+                  {
+                    "id": "k1yx",
+                    "type": "subtract",
+                    "x": 3300,
+                    "y": 380
+                  },
+                  {
+                    "id": "k1dx",
+                    "type": "multiply",
+                    "x": 3600,
+                    "y": 190
+                  },
+                  {
+                    "id": "k1rz",
+                    "type": "subtract",
+                    "x": 3300,
+                    "y": 570
+                  },
+                  {
+                    "id": "k1prod",
+                    "type": "multiply",
+                    "x": 3600,
+                    "y": 570
+                  },
+                  {
+                    "id": "k1dy",
+                    "type": "subtract",
+                    "x": 3900,
+                    "y": 570
+                  },
+                  {
+                    "id": "k1xy",
+                    "type": "multiply",
+                    "x": 3300,
+                    "y": 760
+                  },
+                  {
+                    "id": "k1bz",
+                    "type": "multiply",
+                    "x": 3300,
+                    "y": 950
+                  },
+                  {
+                    "id": "k1dz",
+                    "type": "subtract",
+                    "x": 3600,
+                    "y": 760
+                  },
+                  {
+                    "id": "k1d",
+                    "type": "makeVector",
+                    "x": 1500,
+                    "y": 380
+                  },
+                  {
+                    "id": "k1inc",
+                    "type": "scaleVector",
+                    "x": 1800,
+                    "y": 380,
+                    "params": {
+                      "in.scale": 0.0025
+                    }
+                  },
+                  {
+                    "id": "k1base",
+                    "type": "getVariable",
+                    "x": 1800,
+                    "y": 190,
+                    "params": {
+                      "variable": "state"
+                    }
+                  },
+                  {
+                    "id": "k1next",
+                    "type": "addVector",
+                    "x": 2100,
+                    "y": 380
+                  },
+                  {
+                    "id": "k1store",
+                    "type": "setVariable",
+                    "x": 2100,
+                    "y": 0,
+                    "params": {
+                      "variable": "mid"
+                    }
+                  },
+                  {
+                    "id": "note-k2",
+                    "type": "comment",
+                    "x": 5364,
+                    "y": -70.3,
+                    "params": {
+                      "text": "03   /   Метод средней точки · шаг 0,005",
+                      "width": 2430,
+                      "height": 1200
+                    }
+                  },
+                  {
+                    "id": "k2input",
+                    "type": "getVariable",
+                    "x": 5400,
+                    "y": 380,
+                    "params": {
+                      "variable": "mid"
+                    }
+                  },
+                  {
+                    "id": "k2split",
+                    "type": "breakVector",
+                    "x": 5700,
+                    "y": 380
+                  },
+                  {
+                    "id": "k2s",
+                    "type": "getVariable",
+                    "x": 6000,
+                    "y": 190,
+                    "params": {
+                      "variable": "sigma"
+                    }
+                  },
+                  {
+                    "id": "k2r",
+                    "type": "getVariable",
+                    "x": 5700,
+                    "y": 570,
+                    "params": {
+                      "variable": "rho"
+                    }
+                  },
+                  {
+                    "id": "k2b",
+                    "type": "getVariable",
+                    "x": 5700,
+                    "y": 950,
+                    "params": {
+                      "variable": "beta"
+                    }
+                  },
+                  {
+                    "id": "k2yx",
+                    "type": "subtract",
+                    "x": 6000,
+                    "y": 380
+                  },
+                  {
+                    "id": "k2dx",
+                    "type": "multiply",
+                    "x": 6300,
+                    "y": 190
+                  },
+                  {
+                    "id": "k2rz",
+                    "type": "subtract",
+                    "x": 6000,
+                    "y": 570
+                  },
+                  {
+                    "id": "k2prod",
+                    "type": "multiply",
+                    "x": 6300,
+                    "y": 570
+                  },
+                  {
+                    "id": "k2dy",
+                    "type": "subtract",
+                    "x": 6600,
+                    "y": 570
+                  },
+                  {
+                    "id": "k2xy",
+                    "type": "multiply",
+                    "x": 6000,
+                    "y": 760
+                  },
+                  {
+                    "id": "k2bz",
+                    "type": "multiply",
+                    "x": 6000,
+                    "y": 950
+                  },
+                  {
+                    "id": "k2dz",
+                    "type": "subtract",
+                    "x": 6300,
+                    "y": 760
+                  },
+                  {
+                    "id": "k2d",
+                    "type": "makeVector",
+                    "x": 1500,
+                    "y": 380
+                  },
+                  {
+                    "id": "k2inc",
+                    "type": "scaleVector",
+                    "x": 1800,
+                    "y": 380,
+                    "params": {
+                      "in.scale": 0.005
+                    }
+                  },
+                  {
+                    "id": "k2base",
+                    "type": "getVariable",
+                    "x": 1800,
+                    "y": 190,
+                    "params": {
+                      "variable": "state"
+                    }
+                  },
+                  {
+                    "id": "k2next",
+                    "type": "addVector",
+                    "x": 2100,
+                    "y": 380
+                  },
+                  {
+                    "id": "k2store",
+                    "type": "setVariable",
+                    "x": 2100,
+                    "y": 0,
+                    "params": {
+                      "variable": "state"
+                    }
+                  },
+                  {
+                    "id": "note-draw",
+                    "type": "comment",
+                    "x": 8064,
+                    "y": -70.3,
+                    "params": {
+                      "text": "04   /   Траектория · повторное использование маркеров",
+                      "width": 2430,
+                      "height": 1200
+                    }
+                  },
+                  {
+                    "id": "scale",
+                    "type": "scaleVector",
+                    "x": 8100,
+                    "y": 190,
+                    "params": {
+                      "in.scale": 12
+                    }
+                  },
+                  {
+                    "id": "head",
+                    "type": "setPosition",
+                    "x": 8400,
+                    "y": 0
+                  },
+                  {
+                    "id": "ix",
+                    "type": "getVariable",
+                    "x": 8100,
+                    "y": 570,
+                    "params": {
+                      "variable": "cursor"
+                    }
+                  },
+                  {
+                    "id": "nextix",
+                    "type": "add",
+                    "x": 8400,
+                    "y": 570,
+                    "params": {
+                      "in.b": 1
+                    }
+                  },
+                  {
+                    "id": "max",
+                    "type": "getVariable",
+                    "x": 8400,
+                    "y": 760,
+                    "params": {
+                      "variable": "limit"
+                    }
+                  },
+                  {
+                    "id": "wrap",
+                    "type": "modulo",
+                    "x": 8700,
+                    "y": 570
+                  },
+                  {
+                    "id": "advance",
+                    "type": "setVariable",
+                    "x": 8700,
+                    "y": 0,
+                    "params": {
+                      "variable": "cursor"
+                    }
+                  },
+                  {
+                    "id": "pool",
+                    "type": "getVariable",
+                    "x": 8400,
+                    "y": 380,
+                    "params": {
+                      "variable": "trail"
+                    }
+                  },
+                  {
+                    "id": "len",
+                    "type": "arrayLength",
+                    "x": 8700,
+                    "y": 380
+                  },
+                  {
+                    "id": "room",
+                    "type": "less",
+                    "x": 9000,
+                    "y": 380
+                  },
+                  {
+                    "id": "branch",
+                    "type": "branch",
+                    "x": 9000,
+                    "y": 0
+                  },
+                  {
+                    "id": "make",
+                    "type": "spawnObject",
+                    "x": 9300,
+                    "y": 0,
+                    "params": {
+                      "asset": "dot-A"
+                    }
+                  },
+                  {
+                    "id": "store",
+                    "type": "getVariable",
+                    "x": 9300,
+                    "y": 190,
+                    "params": {
+                      "variable": "trail"
+                    }
+                  },
+                  {
+                    "id": "push",
+                    "type": "arrayAdd",
+                    "x": 9600,
+                    "y": 0
+                  },
+                  {
+                    "id": "read",
+                    "type": "getVariable",
+                    "x": 9300,
+                    "y": 570,
+                    "params": {
+                      "variable": "trail"
+                    }
+                  },
+                  {
+                    "id": "idx",
+                    "type": "getVariable",
+                    "x": 9300,
+                    "y": 760,
+                    "params": {
+                      "variable": "cursor"
+                    }
+                  },
+                  {
+                    "id": "at",
+                    "type": "arrayGet",
+                    "x": 9600,
+                    "y": 570
+                  },
+                  {
+                    "id": "reuse",
+                    "type": "setPosition",
+                    "x": 9900,
+                    "y": 380
+                  }
+                ],
+                "links": [
+                  {
+                    "id": "tick.delta>dt.a",
+                    "from": {
+                      "node": "tick",
+                      "output": "delta"
+                    },
+                    "to": {
+                      "node": "dt",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "rate.value>dt.b",
+                    "from": {
+                      "node": "rate",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "dt",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "dt.value>count.a",
+                    "from": {
+                      "node": "dt",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "count",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "count.value>sum.a",
+                    "from": {
+                      "node": "count",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "sum",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "frac.value>sum.b",
+                    "from": {
+                      "node": "frac",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "sum",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "sum.value>cap.a",
+                    "from": {
+                      "node": "sum",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "cap",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "cap.value>whole.a",
+                    "from": {
+                      "node": "cap",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "whole",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "whole.value>saveN.value",
+                    "from": {
+                      "node": "whole",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "saveN",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "cap.value>left.a",
+                    "from": {
+                      "node": "cap",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "left",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "saveN.value>left.b",
+                    "from": {
+                      "node": "saveN",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "left",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "left.value>saveF.value",
+                    "from": {
+                      "node": "left",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "saveF",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "saveN.value>loop.last",
+                    "from": {
+                      "node": "saveN",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "loop",
+                      "input": "last"
+                    }
+                  },
+                  {
+                    "id": "tick.then>saveN.exec",
+                    "from": {
+                      "node": "tick",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "saveN",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "saveN.then>saveF.exec",
+                    "from": {
+                      "node": "saveN",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "saveF",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "saveF.then>loop.exec",
+                    "from": {
+                      "node": "saveF",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "loop",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "k1input.value>k1split.value",
+                    "from": {
+                      "node": "k1input",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1split",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "k1split.y>k1yx.a",
+                    "from": {
+                      "node": "k1split",
+                      "output": "y"
+                    },
+                    "to": {
+                      "node": "k1yx",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1split.x>k1yx.b",
+                    "from": {
+                      "node": "k1split",
+                      "output": "x"
+                    },
+                    "to": {
+                      "node": "k1yx",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1s.value>k1dx.a",
+                    "from": {
+                      "node": "k1s",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1dx",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1yx.value>k1dx.b",
+                    "from": {
+                      "node": "k1yx",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1dx",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1r.value>k1rz.a",
+                    "from": {
+                      "node": "k1r",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1rz",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1split.z>k1rz.b",
+                    "from": {
+                      "node": "k1split",
+                      "output": "z"
+                    },
+                    "to": {
+                      "node": "k1rz",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1split.x>k1prod.a",
+                    "from": {
+                      "node": "k1split",
+                      "output": "x"
+                    },
+                    "to": {
+                      "node": "k1prod",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1rz.value>k1prod.b",
+                    "from": {
+                      "node": "k1rz",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1prod",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1prod.value>k1dy.a",
+                    "from": {
+                      "node": "k1prod",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1dy",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1split.y>k1dy.b",
+                    "from": {
+                      "node": "k1split",
+                      "output": "y"
+                    },
+                    "to": {
+                      "node": "k1dy",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1split.x>k1xy.a",
+                    "from": {
+                      "node": "k1split",
+                      "output": "x"
+                    },
+                    "to": {
+                      "node": "k1xy",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1split.y>k1xy.b",
+                    "from": {
+                      "node": "k1split",
+                      "output": "y"
+                    },
+                    "to": {
+                      "node": "k1xy",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1b.value>k1bz.a",
+                    "from": {
+                      "node": "k1b",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1bz",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1split.z>k1bz.b",
+                    "from": {
+                      "node": "k1split",
+                      "output": "z"
+                    },
+                    "to": {
+                      "node": "k1bz",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1xy.value>k1dz.a",
+                    "from": {
+                      "node": "k1xy",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1dz",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1bz.value>k1dz.b",
+                    "from": {
+                      "node": "k1bz",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1dz",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1dx.value>k1d.x",
+                    "from": {
+                      "node": "k1dx",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1d",
+                      "input": "x"
+                    }
+                  },
+                  {
+                    "id": "k1dy.value>k1d.y",
+                    "from": {
+                      "node": "k1dy",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1d",
+                      "input": "y"
+                    }
+                  },
+                  {
+                    "id": "k1dz.value>k1d.z",
+                    "from": {
+                      "node": "k1dz",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1d",
+                      "input": "z"
+                    }
+                  },
+                  {
+                    "id": "k1d.value>k1inc.value",
+                    "from": {
+                      "node": "k1d",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1inc",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "k1base.value>k1next.a",
+                    "from": {
+                      "node": "k1base",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1next",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1inc.value>k1next.b",
+                    "from": {
+                      "node": "k1inc",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1next",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1next.value>k1store.value",
+                    "from": {
+                      "node": "k1next",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1store",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "loop.body>k1store.exec",
+                    "from": {
+                      "node": "loop",
+                      "output": "body"
+                    },
+                    "to": {
+                      "node": "k1store",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "k2input.value>k2split.value",
+                    "from": {
+                      "node": "k2input",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2split",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "k2split.y>k2yx.a",
+                    "from": {
+                      "node": "k2split",
+                      "output": "y"
+                    },
+                    "to": {
+                      "node": "k2yx",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2split.x>k2yx.b",
+                    "from": {
+                      "node": "k2split",
+                      "output": "x"
+                    },
+                    "to": {
+                      "node": "k2yx",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2s.value>k2dx.a",
+                    "from": {
+                      "node": "k2s",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2dx",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2yx.value>k2dx.b",
+                    "from": {
+                      "node": "k2yx",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2dx",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2r.value>k2rz.a",
+                    "from": {
+                      "node": "k2r",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2rz",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2split.z>k2rz.b",
+                    "from": {
+                      "node": "k2split",
+                      "output": "z"
+                    },
+                    "to": {
+                      "node": "k2rz",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2split.x>k2prod.a",
+                    "from": {
+                      "node": "k2split",
+                      "output": "x"
+                    },
+                    "to": {
+                      "node": "k2prod",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2rz.value>k2prod.b",
+                    "from": {
+                      "node": "k2rz",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2prod",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2prod.value>k2dy.a",
+                    "from": {
+                      "node": "k2prod",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2dy",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2split.y>k2dy.b",
+                    "from": {
+                      "node": "k2split",
+                      "output": "y"
+                    },
+                    "to": {
+                      "node": "k2dy",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2split.x>k2xy.a",
+                    "from": {
+                      "node": "k2split",
+                      "output": "x"
+                    },
+                    "to": {
+                      "node": "k2xy",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2split.y>k2xy.b",
+                    "from": {
+                      "node": "k2split",
+                      "output": "y"
+                    },
+                    "to": {
+                      "node": "k2xy",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2b.value>k2bz.a",
+                    "from": {
+                      "node": "k2b",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2bz",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2split.z>k2bz.b",
+                    "from": {
+                      "node": "k2split",
+                      "output": "z"
+                    },
+                    "to": {
+                      "node": "k2bz",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2xy.value>k2dz.a",
+                    "from": {
+                      "node": "k2xy",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2dz",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2bz.value>k2dz.b",
+                    "from": {
+                      "node": "k2bz",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2dz",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2dx.value>k2d.x",
+                    "from": {
+                      "node": "k2dx",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2d",
+                      "input": "x"
+                    }
+                  },
+                  {
+                    "id": "k2dy.value>k2d.y",
+                    "from": {
+                      "node": "k2dy",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2d",
+                      "input": "y"
+                    }
+                  },
+                  {
+                    "id": "k2dz.value>k2d.z",
+                    "from": {
+                      "node": "k2dz",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2d",
+                      "input": "z"
+                    }
+                  },
+                  {
+                    "id": "k2d.value>k2inc.value",
+                    "from": {
+                      "node": "k2d",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2inc",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "k2base.value>k2next.a",
+                    "from": {
+                      "node": "k2base",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2next",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2inc.value>k2next.b",
+                    "from": {
+                      "node": "k2inc",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2next",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2next.value>k2store.value",
+                    "from": {
+                      "node": "k2next",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2store",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "k1store.then>k2store.exec",
+                    "from": {
+                      "node": "k1store",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "k2store",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "k2store.value>scale.value",
+                    "from": {
+                      "node": "k2store",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "scale",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "scale.value>head.value",
+                    "from": {
+                      "node": "scale",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "head",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "k2store.then>head.exec",
+                    "from": {
+                      "node": "k2store",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "head",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "ix.value>nextix.a",
+                    "from": {
+                      "node": "ix",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "nextix",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "nextix.value>wrap.a",
+                    "from": {
+                      "node": "nextix",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "wrap",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "max.value>wrap.b",
+                    "from": {
+                      "node": "max",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "wrap",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "wrap.value>advance.value",
+                    "from": {
+                      "node": "wrap",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "advance",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "head.then>advance.exec",
+                    "from": {
+                      "node": "head",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "advance",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "pool.value>len.array",
+                    "from": {
+                      "node": "pool",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "len",
+                      "input": "array"
+                    }
+                  },
+                  {
+                    "id": "len.value>room.a",
+                    "from": {
+                      "node": "len",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "room",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "max.value>room.b",
+                    "from": {
+                      "node": "max",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "room",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "advance.then>branch.exec",
+                    "from": {
+                      "node": "advance",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "branch",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "room.value>branch.condition",
+                    "from": {
+                      "node": "room",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "branch",
+                      "input": "condition"
+                    }
+                  },
+                  {
+                    "id": "branch.true>make.exec",
+                    "from": {
+                      "node": "branch",
+                      "output": "true"
+                    },
+                    "to": {
+                      "node": "make",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "scale.value>make.position",
+                    "from": {
+                      "node": "scale",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "make",
+                      "input": "position"
+                    }
+                  },
+                  {
+                    "id": "make.then>push.exec",
+                    "from": {
+                      "node": "make",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "push",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "make.object>push.item",
+                    "from": {
+                      "node": "make",
+                      "output": "object"
+                    },
+                    "to": {
+                      "node": "push",
+                      "input": "item"
+                    }
+                  },
+                  {
+                    "id": "store.value>push.array",
+                    "from": {
+                      "node": "store",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "push",
+                      "input": "array"
+                    }
+                  },
+                  {
+                    "id": "read.value>at.array",
+                    "from": {
+                      "node": "read",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "at",
+                      "input": "array"
+                    }
+                  },
+                  {
+                    "id": "idx.value>at.index",
+                    "from": {
+                      "node": "idx",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "at",
+                      "input": "index"
+                    }
+                  },
+                  {
+                    "id": "branch.false>reuse.exec",
+                    "from": {
+                      "node": "branch",
+                      "output": "false"
+                    },
+                    "to": {
+                      "node": "reuse",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "at.value>reuse.target",
+                    "from": {
+                      "node": "at",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "reuse",
+                      "input": "target"
+                    }
+                  },
+                  {
+                    "id": "scale.value>reuse.value",
+                    "from": {
+                      "node": "scale",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "reuse",
+                      "input": "value"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "assets/scripts/LorenzB.itscript",
+        "label": "LorenzB",
+        "enabled": true,
+        "parentId": null,
+        "components": [
+          {
+            "type": "logic-script",
+            "state": {
+              "variables": [
+                {
+                  "id": "sigma",
+                  "name": "Sigma",
+                  "type": "number",
+                  "value": 10
+                },
+                {
+                  "id": "rho",
+                  "name": "Rho",
+                  "type": "number",
+                  "value": 28
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta",
+                  "type": "number",
+                  "value": 2.6666666666666665
+                },
+                {
+                  "id": "speed",
+                  "name": "Time scale",
+                  "type": "number",
+                  "value": 1.5
+                },
+                {
+                  "id": "limit",
+                  "name": "Trail length",
+                  "type": "number",
+                  "value": 600
+                },
+                {
+                  "id": "state",
+                  "name": "Point",
+                  "type": "vector",
+                  "value": [
+                    1.01,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "id": "mid",
+                  "name": "Midpoint",
+                  "type": "vector",
+                  "value": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "id": "carry",
+                  "name": "Fraction",
+                  "type": "number",
+                  "value": 1e-7
+                },
+                {
+                  "id": "steps",
+                  "name": "Steps",
+                  "type": "number",
+                  "value": 0
+                },
+                {
+                  "id": "cursor",
+                  "name": "Cursor",
+                  "type": "number",
+                  "value": -1
+                },
+                {
+                  "id": "trail",
+                  "name": "Trail",
+                  "type": "array:object",
+                  "value": []
+                }
+              ],
+              "graph": {
+                "version": 1,
+                "nodes": [
+                  {
+                    "id": "note-clock",
+                    "type": "comment",
+                    "x": -36,
+                    "y": -70.3,
+                    "params": {
+                      "text": "01   /   Время · 200 шагов на модельную секунду",
+                      "width": 2430,
+                      "height": 820
+                    }
+                  },
+                  {
+                    "id": "tick",
+                    "type": "onTick",
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "id": "rate",
+                    "type": "getVariable",
+                    "x": 0,
+                    "y": 190,
+                    "params": {
+                      "variable": "speed"
+                    }
+                  },
+                  {
+                    "id": "dt",
+                    "type": "multiply",
+                    "x": 300,
+                    "y": 190
+                  },
+                  {
+                    "id": "count",
+                    "type": "multiply",
+                    "x": 600,
+                    "y": 190,
+                    "params": {
+                      "in.b": 200
+                    }
+                  },
+                  {
+                    "id": "frac",
+                    "type": "getVariable",
+                    "x": 600,
+                    "y": 380,
+                    "params": {
+                      "variable": "carry"
+                    }
+                  },
+                  {
+                    "id": "sum",
+                    "type": "add",
+                    "x": 900,
+                    "y": 190
+                  },
+                  {
+                    "id": "cap",
+                    "type": "min",
+                    "x": 1200,
+                    "y": 190,
+                    "params": {
+                      "in.b": 20
+                    }
+                  },
+                  {
+                    "id": "whole",
+                    "type": "floor",
+                    "x": 1500,
+                    "y": 190
+                  },
+                  {
+                    "id": "saveN",
+                    "type": "setVariable",
+                    "x": 1500,
+                    "y": 0,
+                    "params": {
+                      "variable": "steps"
+                    }
+                  },
+                  {
+                    "id": "left",
+                    "type": "subtract",
+                    "x": 1800,
+                    "y": 190
+                  },
+                  {
+                    "id": "saveF",
+                    "type": "setVariable",
+                    "x": 1800,
+                    "y": 0,
+                    "params": {
+                      "variable": "carry"
+                    }
+                  },
+                  {
+                    "id": "loop",
+                    "type": "forLoop",
+                    "x": 2100,
+                    "y": 0,
+                    "params": {
+                      "in.first": 1
+                    }
+                  },
+                  {
+                    "id": "note-k1",
+                    "type": "comment",
+                    "x": 2664.0000000000005,
+                    "y": -70.3,
+                    "params": {
+                      "text": "02   /   Полушаг · оценка в середине интервала",
+                      "width": 2430,
+                      "height": 1200
+                    }
+                  },
+                  {
+                    "id": "k1input",
+                    "type": "getVariable",
+                    "x": 2700,
+                    "y": 380,
+                    "params": {
+                      "variable": "state"
+                    }
+                  },
+                  {
+                    "id": "k1split",
+                    "type": "breakVector",
+                    "x": 3000,
+                    "y": 380
+                  },
+                  {
+                    "id": "k1s",
+                    "type": "getVariable",
+                    "x": 3300,
+                    "y": 190,
+                    "params": {
+                      "variable": "sigma"
+                    }
+                  },
+                  {
+                    "id": "k1r",
+                    "type": "getVariable",
+                    "x": 3000,
+                    "y": 570,
+                    "params": {
+                      "variable": "rho"
+                    }
+                  },
+                  {
+                    "id": "k1b",
+                    "type": "getVariable",
+                    "x": 3000,
+                    "y": 950,
+                    "params": {
+                      "variable": "beta"
+                    }
+                  },
+                  {
+                    "id": "k1yx",
+                    "type": "subtract",
+                    "x": 3300,
+                    "y": 380
+                  },
+                  {
+                    "id": "k1dx",
+                    "type": "multiply",
+                    "x": 3600,
+                    "y": 190
+                  },
+                  {
+                    "id": "k1rz",
+                    "type": "subtract",
+                    "x": 3300,
+                    "y": 570
+                  },
+                  {
+                    "id": "k1prod",
+                    "type": "multiply",
+                    "x": 3600,
+                    "y": 570
+                  },
+                  {
+                    "id": "k1dy",
+                    "type": "subtract",
+                    "x": 3900,
+                    "y": 570
+                  },
+                  {
+                    "id": "k1xy",
+                    "type": "multiply",
+                    "x": 3300,
+                    "y": 760
+                  },
+                  {
+                    "id": "k1bz",
+                    "type": "multiply",
+                    "x": 3300,
+                    "y": 950
+                  },
+                  {
+                    "id": "k1dz",
+                    "type": "subtract",
+                    "x": 3600,
+                    "y": 760
+                  },
+                  {
+                    "id": "k1d",
+                    "type": "makeVector",
+                    "x": 1500,
+                    "y": 380
+                  },
+                  {
+                    "id": "k1inc",
+                    "type": "scaleVector",
+                    "x": 1800,
+                    "y": 380,
+                    "params": {
+                      "in.scale": 0.0025
+                    }
+                  },
+                  {
+                    "id": "k1base",
+                    "type": "getVariable",
+                    "x": 1800,
+                    "y": 190,
+                    "params": {
+                      "variable": "state"
+                    }
+                  },
+                  {
+                    "id": "k1next",
+                    "type": "addVector",
+                    "x": 2100,
+                    "y": 380
+                  },
+                  {
+                    "id": "k1store",
+                    "type": "setVariable",
+                    "x": 2100,
+                    "y": 0,
+                    "params": {
+                      "variable": "mid"
+                    }
+                  },
+                  {
+                    "id": "note-k2",
+                    "type": "comment",
+                    "x": 5364,
+                    "y": -70.3,
+                    "params": {
+                      "text": "03   /   Метод средней точки · шаг 0,005",
+                      "width": 2430,
+                      "height": 1200
+                    }
+                  },
+                  {
+                    "id": "k2input",
+                    "type": "getVariable",
+                    "x": 5400,
+                    "y": 380,
+                    "params": {
+                      "variable": "mid"
+                    }
+                  },
+                  {
+                    "id": "k2split",
+                    "type": "breakVector",
+                    "x": 5700,
+                    "y": 380
+                  },
+                  {
+                    "id": "k2s",
+                    "type": "getVariable",
+                    "x": 6000,
+                    "y": 190,
+                    "params": {
+                      "variable": "sigma"
+                    }
+                  },
+                  {
+                    "id": "k2r",
+                    "type": "getVariable",
+                    "x": 5700,
+                    "y": 570,
+                    "params": {
+                      "variable": "rho"
+                    }
+                  },
+                  {
+                    "id": "k2b",
+                    "type": "getVariable",
+                    "x": 5700,
+                    "y": 950,
+                    "params": {
+                      "variable": "beta"
+                    }
+                  },
+                  {
+                    "id": "k2yx",
+                    "type": "subtract",
+                    "x": 6000,
+                    "y": 380
+                  },
+                  {
+                    "id": "k2dx",
+                    "type": "multiply",
+                    "x": 6300,
+                    "y": 190
+                  },
+                  {
+                    "id": "k2rz",
+                    "type": "subtract",
+                    "x": 6000,
+                    "y": 570
+                  },
+                  {
+                    "id": "k2prod",
+                    "type": "multiply",
+                    "x": 6300,
+                    "y": 570
+                  },
+                  {
+                    "id": "k2dy",
+                    "type": "subtract",
+                    "x": 6600,
+                    "y": 570
+                  },
+                  {
+                    "id": "k2xy",
+                    "type": "multiply",
+                    "x": 6000,
+                    "y": 760
+                  },
+                  {
+                    "id": "k2bz",
+                    "type": "multiply",
+                    "x": 6000,
+                    "y": 950
+                  },
+                  {
+                    "id": "k2dz",
+                    "type": "subtract",
+                    "x": 6300,
+                    "y": 760
+                  },
+                  {
+                    "id": "k2d",
+                    "type": "makeVector",
+                    "x": 1500,
+                    "y": 380
+                  },
+                  {
+                    "id": "k2inc",
+                    "type": "scaleVector",
+                    "x": 1800,
+                    "y": 380,
+                    "params": {
+                      "in.scale": 0.005
+                    }
+                  },
+                  {
+                    "id": "k2base",
+                    "type": "getVariable",
+                    "x": 1800,
+                    "y": 190,
+                    "params": {
+                      "variable": "state"
+                    }
+                  },
+                  {
+                    "id": "k2next",
+                    "type": "addVector",
+                    "x": 2100,
+                    "y": 380
+                  },
+                  {
+                    "id": "k2store",
+                    "type": "setVariable",
+                    "x": 2100,
+                    "y": 0,
+                    "params": {
+                      "variable": "state"
+                    }
+                  },
+                  {
+                    "id": "note-draw",
+                    "type": "comment",
+                    "x": 8064,
+                    "y": -70.3,
+                    "params": {
+                      "text": "04   /   Траектория · повторное использование маркеров",
+                      "width": 2430,
+                      "height": 1200
+                    }
+                  },
+                  {
+                    "id": "scale",
+                    "type": "scaleVector",
+                    "x": 8100,
+                    "y": 190,
+                    "params": {
+                      "in.scale": 12
+                    }
+                  },
+                  {
+                    "id": "head",
+                    "type": "setPosition",
+                    "x": 8400,
+                    "y": 0
+                  },
+                  {
+                    "id": "ix",
+                    "type": "getVariable",
+                    "x": 8100,
+                    "y": 570,
+                    "params": {
+                      "variable": "cursor"
+                    }
+                  },
+                  {
+                    "id": "nextix",
+                    "type": "add",
+                    "x": 8400,
+                    "y": 570,
+                    "params": {
+                      "in.b": 1
+                    }
+                  },
+                  {
+                    "id": "max",
+                    "type": "getVariable",
+                    "x": 8400,
+                    "y": 760,
+                    "params": {
+                      "variable": "limit"
+                    }
+                  },
+                  {
+                    "id": "wrap",
+                    "type": "modulo",
+                    "x": 8700,
+                    "y": 570
+                  },
+                  {
+                    "id": "advance",
+                    "type": "setVariable",
+                    "x": 8700,
+                    "y": 0,
+                    "params": {
+                      "variable": "cursor"
+                    }
+                  },
+                  {
+                    "id": "pool",
+                    "type": "getVariable",
+                    "x": 8400,
+                    "y": 380,
+                    "params": {
+                      "variable": "trail"
+                    }
+                  },
+                  {
+                    "id": "len",
+                    "type": "arrayLength",
+                    "x": 8700,
+                    "y": 380
+                  },
+                  {
+                    "id": "room",
+                    "type": "less",
+                    "x": 9000,
+                    "y": 380
+                  },
+                  {
+                    "id": "branch",
+                    "type": "branch",
+                    "x": 9000,
+                    "y": 0
+                  },
+                  {
+                    "id": "make",
+                    "type": "spawnObject",
+                    "x": 9300,
+                    "y": 0,
+                    "params": {
+                      "asset": "dot-B"
+                    }
+                  },
+                  {
+                    "id": "store",
+                    "type": "getVariable",
+                    "x": 9300,
+                    "y": 190,
+                    "params": {
+                      "variable": "trail"
+                    }
+                  },
+                  {
+                    "id": "push",
+                    "type": "arrayAdd",
+                    "x": 9600,
+                    "y": 0
+                  },
+                  {
+                    "id": "read",
+                    "type": "getVariable",
+                    "x": 9300,
+                    "y": 570,
+                    "params": {
+                      "variable": "trail"
+                    }
+                  },
+                  {
+                    "id": "idx",
+                    "type": "getVariable",
+                    "x": 9300,
+                    "y": 760,
+                    "params": {
+                      "variable": "cursor"
+                    }
+                  },
+                  {
+                    "id": "at",
+                    "type": "arrayGet",
+                    "x": 9600,
+                    "y": 570
+                  },
+                  {
+                    "id": "reuse",
+                    "type": "setPosition",
+                    "x": 9900,
+                    "y": 380
+                  }
+                ],
+                "links": [
+                  {
+                    "id": "tick.delta>dt.a",
+                    "from": {
+                      "node": "tick",
+                      "output": "delta"
+                    },
+                    "to": {
+                      "node": "dt",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "rate.value>dt.b",
+                    "from": {
+                      "node": "rate",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "dt",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "dt.value>count.a",
+                    "from": {
+                      "node": "dt",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "count",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "count.value>sum.a",
+                    "from": {
+                      "node": "count",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "sum",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "frac.value>sum.b",
+                    "from": {
+                      "node": "frac",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "sum",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "sum.value>cap.a",
+                    "from": {
+                      "node": "sum",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "cap",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "cap.value>whole.a",
+                    "from": {
+                      "node": "cap",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "whole",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "whole.value>saveN.value",
+                    "from": {
+                      "node": "whole",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "saveN",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "cap.value>left.a",
+                    "from": {
+                      "node": "cap",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "left",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "saveN.value>left.b",
+                    "from": {
+                      "node": "saveN",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "left",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "left.value>saveF.value",
+                    "from": {
+                      "node": "left",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "saveF",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "saveN.value>loop.last",
+                    "from": {
+                      "node": "saveN",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "loop",
+                      "input": "last"
+                    }
+                  },
+                  {
+                    "id": "tick.then>saveN.exec",
+                    "from": {
+                      "node": "tick",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "saveN",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "saveN.then>saveF.exec",
+                    "from": {
+                      "node": "saveN",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "saveF",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "saveF.then>loop.exec",
+                    "from": {
+                      "node": "saveF",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "loop",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "k1input.value>k1split.value",
+                    "from": {
+                      "node": "k1input",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1split",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "k1split.y>k1yx.a",
+                    "from": {
+                      "node": "k1split",
+                      "output": "y"
+                    },
+                    "to": {
+                      "node": "k1yx",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1split.x>k1yx.b",
+                    "from": {
+                      "node": "k1split",
+                      "output": "x"
+                    },
+                    "to": {
+                      "node": "k1yx",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1s.value>k1dx.a",
+                    "from": {
+                      "node": "k1s",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1dx",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1yx.value>k1dx.b",
+                    "from": {
+                      "node": "k1yx",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1dx",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1r.value>k1rz.a",
+                    "from": {
+                      "node": "k1r",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1rz",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1split.z>k1rz.b",
+                    "from": {
+                      "node": "k1split",
+                      "output": "z"
+                    },
+                    "to": {
+                      "node": "k1rz",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1split.x>k1prod.a",
+                    "from": {
+                      "node": "k1split",
+                      "output": "x"
+                    },
+                    "to": {
+                      "node": "k1prod",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1rz.value>k1prod.b",
+                    "from": {
+                      "node": "k1rz",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1prod",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1prod.value>k1dy.a",
+                    "from": {
+                      "node": "k1prod",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1dy",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1split.y>k1dy.b",
+                    "from": {
+                      "node": "k1split",
+                      "output": "y"
+                    },
+                    "to": {
+                      "node": "k1dy",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1split.x>k1xy.a",
+                    "from": {
+                      "node": "k1split",
+                      "output": "x"
+                    },
+                    "to": {
+                      "node": "k1xy",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1split.y>k1xy.b",
+                    "from": {
+                      "node": "k1split",
+                      "output": "y"
+                    },
+                    "to": {
+                      "node": "k1xy",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1b.value>k1bz.a",
+                    "from": {
+                      "node": "k1b",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1bz",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1split.z>k1bz.b",
+                    "from": {
+                      "node": "k1split",
+                      "output": "z"
+                    },
+                    "to": {
+                      "node": "k1bz",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1xy.value>k1dz.a",
+                    "from": {
+                      "node": "k1xy",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1dz",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1bz.value>k1dz.b",
+                    "from": {
+                      "node": "k1bz",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1dz",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1dx.value>k1d.x",
+                    "from": {
+                      "node": "k1dx",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1d",
+                      "input": "x"
+                    }
+                  },
+                  {
+                    "id": "k1dy.value>k1d.y",
+                    "from": {
+                      "node": "k1dy",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1d",
+                      "input": "y"
+                    }
+                  },
+                  {
+                    "id": "k1dz.value>k1d.z",
+                    "from": {
+                      "node": "k1dz",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1d",
+                      "input": "z"
+                    }
+                  },
+                  {
+                    "id": "k1d.value>k1inc.value",
+                    "from": {
+                      "node": "k1d",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1inc",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "k1base.value>k1next.a",
+                    "from": {
+                      "node": "k1base",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1next",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k1inc.value>k1next.b",
+                    "from": {
+                      "node": "k1inc",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1next",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k1next.value>k1store.value",
+                    "from": {
+                      "node": "k1next",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k1store",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "loop.body>k1store.exec",
+                    "from": {
+                      "node": "loop",
+                      "output": "body"
+                    },
+                    "to": {
+                      "node": "k1store",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "k2input.value>k2split.value",
+                    "from": {
+                      "node": "k2input",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2split",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "k2split.y>k2yx.a",
+                    "from": {
+                      "node": "k2split",
+                      "output": "y"
+                    },
+                    "to": {
+                      "node": "k2yx",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2split.x>k2yx.b",
+                    "from": {
+                      "node": "k2split",
+                      "output": "x"
+                    },
+                    "to": {
+                      "node": "k2yx",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2s.value>k2dx.a",
+                    "from": {
+                      "node": "k2s",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2dx",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2yx.value>k2dx.b",
+                    "from": {
+                      "node": "k2yx",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2dx",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2r.value>k2rz.a",
+                    "from": {
+                      "node": "k2r",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2rz",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2split.z>k2rz.b",
+                    "from": {
+                      "node": "k2split",
+                      "output": "z"
+                    },
+                    "to": {
+                      "node": "k2rz",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2split.x>k2prod.a",
+                    "from": {
+                      "node": "k2split",
+                      "output": "x"
+                    },
+                    "to": {
+                      "node": "k2prod",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2rz.value>k2prod.b",
+                    "from": {
+                      "node": "k2rz",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2prod",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2prod.value>k2dy.a",
+                    "from": {
+                      "node": "k2prod",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2dy",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2split.y>k2dy.b",
+                    "from": {
+                      "node": "k2split",
+                      "output": "y"
+                    },
+                    "to": {
+                      "node": "k2dy",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2split.x>k2xy.a",
+                    "from": {
+                      "node": "k2split",
+                      "output": "x"
+                    },
+                    "to": {
+                      "node": "k2xy",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2split.y>k2xy.b",
+                    "from": {
+                      "node": "k2split",
+                      "output": "y"
+                    },
+                    "to": {
+                      "node": "k2xy",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2b.value>k2bz.a",
+                    "from": {
+                      "node": "k2b",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2bz",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2split.z>k2bz.b",
+                    "from": {
+                      "node": "k2split",
+                      "output": "z"
+                    },
+                    "to": {
+                      "node": "k2bz",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2xy.value>k2dz.a",
+                    "from": {
+                      "node": "k2xy",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2dz",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2bz.value>k2dz.b",
+                    "from": {
+                      "node": "k2bz",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2dz",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2dx.value>k2d.x",
+                    "from": {
+                      "node": "k2dx",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2d",
+                      "input": "x"
+                    }
+                  },
+                  {
+                    "id": "k2dy.value>k2d.y",
+                    "from": {
+                      "node": "k2dy",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2d",
+                      "input": "y"
+                    }
+                  },
+                  {
+                    "id": "k2dz.value>k2d.z",
+                    "from": {
+                      "node": "k2dz",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2d",
+                      "input": "z"
+                    }
+                  },
+                  {
+                    "id": "k2d.value>k2inc.value",
+                    "from": {
+                      "node": "k2d",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2inc",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "k2base.value>k2next.a",
+                    "from": {
+                      "node": "k2base",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2next",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "k2inc.value>k2next.b",
+                    "from": {
+                      "node": "k2inc",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2next",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "k2next.value>k2store.value",
+                    "from": {
+                      "node": "k2next",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "k2store",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "k1store.then>k2store.exec",
+                    "from": {
+                      "node": "k1store",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "k2store",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "k2store.value>scale.value",
+                    "from": {
+                      "node": "k2store",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "scale",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "scale.value>head.value",
+                    "from": {
+                      "node": "scale",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "head",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "k2store.then>head.exec",
+                    "from": {
+                      "node": "k2store",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "head",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "ix.value>nextix.a",
+                    "from": {
+                      "node": "ix",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "nextix",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "nextix.value>wrap.a",
+                    "from": {
+                      "node": "nextix",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "wrap",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "max.value>wrap.b",
+                    "from": {
+                      "node": "max",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "wrap",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "wrap.value>advance.value",
+                    "from": {
+                      "node": "wrap",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "advance",
+                      "input": "value"
+                    }
+                  },
+                  {
+                    "id": "head.then>advance.exec",
+                    "from": {
+                      "node": "head",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "advance",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "pool.value>len.array",
+                    "from": {
+                      "node": "pool",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "len",
+                      "input": "array"
+                    }
+                  },
+                  {
+                    "id": "len.value>room.a",
+                    "from": {
+                      "node": "len",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "room",
+                      "input": "a"
+                    }
+                  },
+                  {
+                    "id": "max.value>room.b",
+                    "from": {
+                      "node": "max",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "room",
+                      "input": "b"
+                    }
+                  },
+                  {
+                    "id": "advance.then>branch.exec",
+                    "from": {
+                      "node": "advance",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "branch",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "room.value>branch.condition",
+                    "from": {
+                      "node": "room",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "branch",
+                      "input": "condition"
+                    }
+                  },
+                  {
+                    "id": "branch.true>make.exec",
+                    "from": {
+                      "node": "branch",
+                      "output": "true"
+                    },
+                    "to": {
+                      "node": "make",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "scale.value>make.position",
+                    "from": {
+                      "node": "scale",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "make",
+                      "input": "position"
+                    }
+                  },
+                  {
+                    "id": "make.then>push.exec",
+                    "from": {
+                      "node": "make",
+                      "output": "then"
+                    },
+                    "to": {
+                      "node": "push",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "make.object>push.item",
+                    "from": {
+                      "node": "make",
+                      "output": "object"
+                    },
+                    "to": {
+                      "node": "push",
+                      "input": "item"
+                    }
+                  },
+                  {
+                    "id": "store.value>push.array",
+                    "from": {
+                      "node": "store",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "push",
+                      "input": "array"
+                    }
+                  },
+                  {
+                    "id": "read.value>at.array",
+                    "from": {
+                      "node": "read",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "at",
+                      "input": "array"
+                    }
+                  },
+                  {
+                    "id": "idx.value>at.index",
+                    "from": {
+                      "node": "idx",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "at",
+                      "input": "index"
+                    }
+                  },
+                  {
+                    "id": "branch.false>reuse.exec",
+                    "from": {
+                      "node": "branch",
+                      "output": "false"
+                    },
+                    "to": {
+                      "node": "reuse",
+                      "input": "exec"
+                    }
+                  },
+                  {
+                    "id": "at.value>reuse.target",
+                    "from": {
+                      "node": "at",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "reuse",
+                      "input": "target"
+                    }
+                  },
+                  {
+                    "id": "scale.value>reuse.value",
+                    "from": {
+                      "node": "scale",
+                      "output": "value"
+                    },
+                    "to": {
+                      "node": "reuse",
+                      "input": "value"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "view": {
+    "viewCameraId": null,
+    "cullingCameraId": null,
+    "editorCamera": {
+      "position": [
+        0,
+        303,
+        880
+      ],
+      "yaw": -180,
+      "pitch": 0,
+      "projection": {
+        "type": "perspective",
+        "fov": 0.8726646259971648,
+        "near": 0.1,
+        "far": 30000
+      },
+      "gameView": false,
+      "moveSpeed": 700,
+      "boostMultiplier": 4,
+      "moveSmoothness": 0.18,
+      "lookSensitivity": 1,
+      "lookSmoothness": 0.12
+    }
+  },
+  "imageFiles": {},
+  "compiledLogic": true
+}

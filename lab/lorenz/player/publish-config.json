@@ -1,0 +1,94 @@
+{
+  "intent": "publish",
+  "target": "webgpu-website",
+  "metadata": {
+    "title": "Аттрактор Лоренца · ITStudio",
+    "subtitle": "LorenzLab",
+    "author": "G-Freeman",
+    "description": "Два решения системы Лоренца в ITStudio",
+    "version": "0.1.0",
+    "outputName": "index",
+    "baseUrl": "/ITStudio-public/lab/lorenz/player/",
+    "entryRoute": "/",
+    "themeColor": "#996900",
+    "backgroundColor": "#000000"
+  },
+  "flags": {
+    "includeDebugHud": false,
+    "includeSourceMaps": false
+  },
+  "modules": [
+    {
+      "id": "core-runtime",
+      "label": "Core Runtime",
+      "description": "Required runtime host and player bootstrap.",
+      "required": true,
+      "available": true,
+      "disabledReason": null,
+      "enabled": true
+    },
+    {
+      "id": "runtime-scene",
+      "label": "Runtime Scene",
+      "description": "Current runtime scene snapshot and bootstrap data.",
+      "required": true,
+      "available": true,
+      "disabledReason": null,
+      "enabled": true
+    },
+    {
+      "id": "mesh-rendering",
+      "label": "Mesh Rendering",
+      "description": "Mesh renderer support detected in the scene.",
+      "required": true,
+      "available": true,
+      "disabledReason": null,
+      "enabled": true
+    },
+    {
+      "id": "scene-lighting",
+      "label": "Scene Lighting",
+      "description": "Light sources and the scene environment detected in the runtime scene.",
+      "required": true,
+      "available": true,
+      "disabledReason": null,
+      "enabled": true
+    }
+  ],
+  "moduleSettings": {
+    "core-runtime": {
+      "loaderText": "Loading scene...",
+      "showBootstrapErrors": true
+    },
+    "runtime-scene": {
+      "includeEditorOnly": false,
+      "assetStrategy": "external"
+    },
+    "mesh-rendering": {
+      "textureQuality": "original",
+      "optimizeMeshes": true,
+      "fallbackMaterial": "default-lit"
+    },
+    "physics-runtime": {
+      "autoStart": true,
+      "debugOverlay": false,
+      "gravityY": -9.81
+    },
+    "scene-cameras": {
+      "startupCameraId": "",
+      "allowCameraSwitching": true,
+      "controlsMode": "locked"
+    },
+    "scene-lighting": {},
+    "web-manifest": {
+      "themeColor": "#996900",
+      "backgroundColor": "#000000",
+      "display": "standalone",
+      "orientation": "any"
+    },
+    "favicon-assets": {
+      "iconSource": "",
+      "iconPurpose": "any"
+    }
+  }
+}
