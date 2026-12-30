@@ -37,15 +37,6 @@
       "enabled": true
     },
     {
-      "id": "mesh-rendering",
-      "label": "Mesh Rendering",
-      "description": "Mesh renderer support detected in the scene.",
-      "required": true,
-      "available": true,
-      "disabledReason": null,
-      "enabled": true
-    },
-    {
       "id": "scene-lighting",
       "label": "Scene Lighting",
       "description": "Light sources and the scene environment detected in the runtime scene.",
