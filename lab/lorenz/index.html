@@ -4,110 +4,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Аттрактор Лоренца · ITStudio</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 42% 48%,#071426,transparent 64%),#03050d;color:#eef6ff;font:14px system-ui}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation}
-header,footer{position:fixed;left:4vw;right:4vw;display:flex;align-items:center;justify-content:space-between}
-header{top:3.5vh}footer{bottom:3.5vh;color:#91a7bd}
-small{font:11px monospace;letter-spacing:2px;color:#8eb1cc}
-h1{font-size:clamp(16px,2vw,26px);font-weight:500;letter-spacing:-.03em;margin:4px 0}
-button{color:inherit;background:#101827;border:1px solid #27344a;font:inherit;border-radius:22px;padding:10px 15px;cursor:pointer}
-button:hover{background:#21344b}
-b{font:13px monospace;color:#61efff;margin-right:14px}b+b{color:#ff9973}
-@media(max-width:600px){footer{flex-direction:column;gap:10px}button{padding:9px;font-size:12px}small{font-size:9px}}
-@media(max-height:400px){h1,footer{display:none}}
+body{margin:0;background:#040812;color:#eff8ff;font:16px/1.5 system-ui;min-height:100dvh;display:grid;place-items:center}
+main{width:min(90vw,720px);padding:24px 0}
+a{color:#75e8ff}iframe{border:0;width:100vw;height:min(100dvh,115vw)}img{width:100%;display:block}
 </style>
-<canvas aria-label="Проекция двух траекторий Лоренца на плоскость XZ"></canvas>
-<header><div><small>ITSTUDIO ／ LAB 01</small><h1>Аттрактор Лоренца</h1></div>
-<div><button id="restart">С начала</button> <button id="pause">Пауза</button></div></header>
-<footer><div><b>A · x₀ = 1</b><b>B · x₀ = 1,01</b></div><span>σ = 10　ρ = 28　β = 8/3</span></footer>
+<main><small>ITSTUDIO ／ WEB PLAYER</small><h1>Аттрактор Лоренца</h1>
+<p id="info">Для сцены нужен WebGPU. При запуске две траектории почти совпадают, а затем расходятся.</p>
+<a href="./player/">Открыть Web Player</a></main>
 <script type="module">
-import {classes} from './player/logic/index.js';
-const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
-const light=document.createElement('canvas'), halo=light.getContext('2d');
-const soft=document.createElement('canvas'), bloom=soft.getContext('2d');
-const pause=document.querySelector('#pause');
-let w,h,dpr,scale,curves,last=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function resize(){
-  w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio,2);
-  canvas.width=w*dpr;canvas.height=h*dpr;
-  light.width=Math.ceil(w/3);light.height=Math.ceil(h/3);
-  soft.width=light.width;soft.height=light.height;
-  scale=Math.min(w/45,(h-Math.min(155,h*.27))/53);
-  draw();
+const info=document.querySelector('#info');
+let gpu;
+try {gpu=await navigator.gpu?.requestAdapter()} catch {}
+if (!gpu) {
+ info.textContent='Браузер не предоставил доступ к WebGPU. Для запуска сцены включите аппаратное ускорение и перезапустите браузер.';
+} else if (innerWidth/innerHeight>=.87) location.replace('./player/');
+else {
+ const frame=document.createElement('iframe');
+ frame.title='ITStudio Web Player';
+ frame.src='./player/';
+ document.body.replaceChildren(frame);
 }
-// ITStudio stores the Lorenz coordinates as [x,z,y]. Capture each graph step once.
-function curve(Graph,color){
-  const points=[], target={};
-  const graph=new Graph(target,{
-    setPosition(object,p){
-      if(object===target) points.push([p[0]/12,p[1]/12]);
-    },
-    spawn(){return null}
-  });
-  return {graph,points,color};
-}
-function advance(dt){
-  for(const {graph,points} of curves){
-    graph.onTick(dt);
-    if(points.length>3400) points.splice(0,points.length-3400);
-  }
-}
-function reset(warm){
-  curves=[curve(classes.LorenzA,'#20dfff'),curve(classes.LorenzB,'#ff632b')];
-  if(warm) for(let i=0;i<342;i++) advance(1/15);
-  last=performance.now();
-}
-function draw(){
-  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
-  halo.clearRect(0,0,light.width,light.height);
-  const size=Math.max(.65,Math.min(1.6,scale/13));
-  const paths=[];
-  for(const {points,color} of curves){
-    for(let i=1;i<points.length;i+=64){
-      const path=new Path2D();
-      for(let j=i-1;j<Math.min(points.length,i+64);j++){
-        const [x,z]=points[j];
-        path.lineTo(w/2+x*scale,h*.52+(25-z)*scale);
-      }
-      const age=(points.length-i)/3400;
-      paths.push({path,color,a:Math.pow(1-age,2)*.75+.065});
-    }
-  }
-  function paint(c,ratio,width,alpha){
-    c.save();c.scale(ratio,ratio);c.globalCompositeOperation='lighter';
-    c.lineJoin=c.lineCap='round';c.lineWidth=width*size;
-    for(const {path,color,a} of paths){
-      c.strokeStyle=color;c.globalAlpha=a*alpha;c.stroke(path);
-    }
-    c.restore();
-  }
-  paint(halo,1/3,6,.63);
-  bloom.clearRect(0,0,soft.width,soft.height);
-  bloom.globalCompositeOperation='lighter';
-  for(const blur of [4,0.95]){
-    bloom.filter='blur('+blur*size+'px)';
-    bloom.drawImage(light,0,0);
-  }
-  ctx.drawImage(soft,0,0,canvas.width,canvas.height);
-  paint(ctx,dpr,2.7,.32);paint(ctx,dpr,1.15,1);
-  ctx.save();ctx.scale(dpr,dpr);ctx.globalCompositeOperation='lighter';
-  for(const {points,color} of curves){
-    if(!points.length) continue;
-    const [x,z]=points.at(-1),u=w/2+x*scale,v=h*.52+(25-z)*scale,r=15*size;
-    const g=ctx.createRadialGradient(u,v,0,u,v,r);
-    g.addColorStop(0,'white');g.addColorStop(.14,color);g.addColorStop(1,color+'00');
-    ctx.fillStyle=g;ctx.fillRect(u-r,v-r,r*2,r*2);
-  }
-  ctx.restore();
-}
-function frame(t){
-  if(playing){advance(Math.max(0,Math.min((t-last)/1000,.065)));draw()}
-  last=t;requestAnimationFrame(frame);
-}
-function play(value){playing=value;pause.textContent=value?'Пауза':'Продолжить'}
-pause.onclick=()=>play(!playing);
-document.querySelector('#restart').onclick=()=>{reset(false);play(true)};
-addEventListener('resize',resize);
-reset(true);play(playing);resize();requestAnimationFrame(frame);
 </script></html>
