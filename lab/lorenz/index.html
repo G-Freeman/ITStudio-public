@@ -16,7 +16,11 @@ const info=document.querySelector('#info');
 let gpu;
 try {gpu=await navigator.gpu?.requestAdapter()} catch {}
 if (!gpu) {
- info.textContent='Браузер не предоставил доступ к WebGPU. Для запуска сцены включите аппаратное ускорение и перезапустите браузер.';
+ const preview=new Image();
+ preview.src='./player/assets/lorenz-preview.png';
+ preview.alt='Кадр из ITStudio Web Player';
+ info.before(preview);
+ info.textContent='На снимке — кадр из ITStudio Web Player. Браузер не предоставил доступ к WebGPU. Для запуска сцены включите аппаратное ускорение и перезапустите браузер.';
 } else if (innerWidth/innerHeight>=.87) location.replace('./player/');
 else {
  const frame=document.createElement('iframe');
